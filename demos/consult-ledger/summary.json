@@ -1,0 +1,433 @@
+{
+  "meta": {
+    "rows": 3569,
+    "unparseable": 0,
+    "orphan_corrections": 0,
+    "orphan_checks": 0,
+    "first_ts": "2026-11-22",
+    "last_ts": "2026-12-14",
+    "consults": 404,
+    "findings": 2344,
+    "graded": 513,
+    "real": 425,
+    "false_alarm": 11,
+    "unclear": 77,
+    "checked": 343,
+    "checked_true": 331,
+    "checked_false": 12,
+    "could_not_check": 59
+  },
+  "by_model": {
+    "gpt-6.1-sol": {
+      "label": "Sol 6.1",
+      "calls": 359,
+      "ok": 295,
+      "failed": 64,
+      "skip": 64,
+      "incomplete": 0,
+      "usage_limit_skips": 53,
+      "findings": 778,
+      "high_critical": 395,
+      "graded": 245,
+      "checked": 81,
+      "wall_s_median": 27,
+      "wall_s_p90": 181
+    },
+    "grok-4.7-high": {
+      "label": "Grok 4.7 (high)",
+      "calls": 85,
+      "ok": 70,
+      "failed": 15,
+      "skip": 15,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 524,
+      "high_critical": 316,
+      "graded": 134,
+      "checked": 37,
+      "wall_s_median": 277,
+      "wall_s_p90": 566
+    },
+    "gpt-6-astra": {
+      "label": "Astra 6",
+      "calls": 48,
+      "ok": 45,
+      "failed": 3,
+      "skip": 2,
+      "incomplete": 1,
+      "usage_limit_skips": 2,
+      "findings": 324,
+      "high_critical": 217,
+      "graded": 76,
+      "checked": 51,
+      "wall_s_median": 115,
+      "wall_s_p90": 237
+    },
+    "gemini-4-neon-high": {
+      "label": "Neon 4 (high)",
+      "calls": 35,
+      "ok": 26,
+      "failed": 9,
+      "skip": 0,
+      "incomplete": 9,
+      "usage_limit_skips": 0,
+      "findings": 163,
+      "high_critical": 116,
+      "graded": 30,
+      "checked": 59,
+      "wall_s_median": 152,
+      "wall_s_p90": 217
+    },
+    "claude-fable-5-2": {
+      "label": "Fable 5.2",
+      "calls": 27,
+      "ok": 27,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 211,
+      "high_critical": 97,
+      "graded": 4,
+      "checked": 26,
+      "wall_s_median": 62,
+      "wall_s_p90": 174
+    },
+    "claude-opus-5-5": {
+      "label": "Opus 5.5",
+      "calls": 20,
+      "ok": 20,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 154,
+      "high_critical": 80,
+      "graded": 10,
+      "checked": 11,
+      "wall_s_median": 61,
+      "wall_s_p90": 224
+    },
+    "grok-4.7-medium": {
+      "label": "Grok 4.7 (medium)",
+      "calls": 19,
+      "ok": 19,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 82,
+      "high_critical": 59,
+      "graded": 5,
+      "checked": 55,
+      "wall_s_median": 278,
+      "wall_s_p90": 376
+    },
+    "gemini-4-hydrogen-high": {
+      "label": "Hydrogen 4 (high)",
+      "calls": 11,
+      "ok": 8,
+      "failed": 3,
+      "skip": 3,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 32,
+      "high_critical": 18,
+      "graded": 1,
+      "checked": 9,
+      "wall_s_median": 124,
+      "wall_s_p90": 232
+    },
+    "gpt-6.1-sol-high": {
+      "label": "Sol 6.1 (high)",
+      "calls": 5,
+      "ok": 5,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 19,
+      "high_critical": 12,
+      "graded": 0,
+      "checked": 10,
+      "wall_s_median": 150,
+      "wall_s_p90": 162
+    },
+    "claude-opus": {
+      "label": "Opus",
+      "calls": 3,
+      "ok": 3,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 32,
+      "high_critical": 13,
+      "graded": 8,
+      "checked": 0,
+      "wall_s_median": 58,
+      "wall_s_p90": 58
+    },
+    "claude-fable-5-1": {
+      "label": "Fable 5.1",
+      "calls": 1,
+      "ok": 1,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 6,
+      "high_critical": 2,
+      "graded": 0,
+      "checked": 0,
+      "wall_s_median": 165,
+      "wall_s_p90": 165
+    },
+    "gemini-4-carbon-high": {
+      "label": "Carbon 4 (high)",
+      "calls": 1,
+      "ok": 1,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 4,
+      "high_critical": 4,
+      "graded": 0,
+      "checked": 4,
+      "wall_s_median": null,
+      "wall_s_p90": null
+    },
+    "gpt-6-astra-high": {
+      "label": "Astra 6 (high)",
+      "calls": 1,
+      "ok": 1,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 5,
+      "high_critical": 5,
+      "graded": 0,
+      "checked": 0,
+      "wall_s_median": 143,
+      "wall_s_p90": 143
+    },
+    "gpt-6.2-sol": {
+      "label": "Sol 6.2",
+      "calls": 1,
+      "ok": 1,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 0,
+      "high_critical": 0,
+      "graded": 0,
+      "checked": 0,
+      "wall_s_median": 44,
+      "wall_s_p90": 44
+    },
+    "gpt-6.3-astra": {
+      "label": "Astra 6.3",
+      "calls": 1,
+      "ok": 1,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 5,
+      "high_critical": 4,
+      "graded": 0,
+      "checked": 0,
+      "wall_s_median": 62,
+      "wall_s_p90": 62
+    },
+    "muse-wonder-1.0": {
+      "label": "Muse Wonder 1.0",
+      "calls": 1,
+      "ok": 1,
+      "failed": 0,
+      "skip": 0,
+      "incomplete": 0,
+      "usage_limit_skips": 0,
+      "findings": 5,
+      "high_critical": 3,
+      "graded": 0,
+      "checked": 0,
+      "wall_s_median": 36,
+      "wall_s_p90": 36
+    }
+  },
+  "by_model_task": {
+    "gpt-6.1-sol/diff": {
+      "calls": 275,
+      "findings": 180
+    },
+    "gpt-6.1-sol/decision": {
+      "calls": 46,
+      "findings": 331
+    },
+    "grok-4.7-high/decision": {
+      "calls": 38,
+      "findings": 249
+    },
+    "gpt-6.1-sol/plan": {
+      "calls": 29,
+      "findings": 219
+    },
+    "grok-4.7-high/plan": {
+      "calls": 25,
+      "findings": 179
+    },
+    "gpt-6-astra/plan": {
+      "calls": 21,
+      "findings": 166
+    },
+    "gpt-6-astra/decision": {
+      "calls": 16,
+      "findings": 70
+    },
+    "gemini-4-neon-high/plan": {
+      "calls": 15,
+      "findings": 41
+    },
+    "gemini-4-neon-high/decision": {
+      "calls": 13,
+      "findings": 60
+    },
+    "claude-fable-5-2/decision": {
+      "calls": 12,
+      "findings": 81
+    },
+    "grok-4.7-high/diff": {
+      "calls": 12,
+      "findings": 47
+    },
+    "claude-fable-5-2/plan": {
+      "calls": 11,
+      "findings": 80
+    },
+    "claude-opus-5-5/decision": {
+      "calls": 11,
+      "findings": 63
+    },
+    "grok-4.7-high/research": {
+      "calls": 10,
+      "findings": 49
+    },
+    "gpt-6.1-sol/research": {
+      "calls": 9,
+      "findings": 48
+    },
+    "grok-4.7-medium/decision": {
+      "calls": 8,
+      "findings": 32
+    },
+    "grok-4.7-medium/plan": {
+      "calls": 8,
+      "findings": 39
+    },
+    "gemini-4-hydrogen-high/decision": {
+      "calls": 7,
+      "findings": 11
+    },
+    "gpt-6-astra/research": {
+      "calls": 7,
+      "findings": 63
+    },
+    "gemini-4-neon-high/research": {
+      "calls": 6,
+      "findings": 57
+    },
+    "claude-opus-5-5/plan": {
+      "calls": 5,
+      "findings": 51
+    },
+    "claude-fable-5-2/research": {
+      "calls": 4,
+      "findings": 50
+    },
+    "gpt-6-astra/diff": {
+      "calls": 4,
+      "findings": 25
+    },
+    "claude-opus-5-5/research": {
+      "calls": 3,
+      "findings": 33
+    },
+    "grok-4.7-medium/research": {
+      "calls": 3,
+      "findings": 11
+    },
+    "claude-opus/decision": {
+      "calls": 2,
+      "findings": 24
+    },
+    "gemini-4-hydrogen-high/plan": {
+      "calls": 2,
+      "findings": 9
+    },
+    "gpt-6.1-sol-high/decision": {
+      "calls": 2,
+      "findings": 10
+    },
+    "gpt-6.1-sol-high/diff": {
+      "calls": 2,
+      "findings": 4
+    },
+    "claude-fable-5-1/research": {
+      "calls": 1,
+      "findings": 6
+    },
+    "claude-opus-5-5/diff": {
+      "calls": 1,
+      "findings": 7
+    },
+    "claude-opus/plan": {
+      "calls": 1,
+      "findings": 8
+    },
+    "gemini-4-carbon-high/plan": {
+      "calls": 1,
+      "findings": 4
+    },
+    "gemini-4-hydrogen-high/diff": {
+      "calls": 1,
+      "findings": 11
+    },
+    "gemini-4-hydrogen-high/research": {
+      "calls": 1,
+      "findings": 1
+    },
+    "gemini-4-neon-high/diff": {
+      "calls": 1,
+      "findings": 5
+    },
+    "gpt-6-astra-high/plan": {
+      "calls": 1,
+      "findings": 5
+    },
+    "gpt-6.1-sol-high/plan": {
+      "calls": 1,
+      "findings": 5
+    },
+    "gpt-6.2-sol/research": {
+      "calls": 1,
+      "findings": 0
+    },
+    "gpt-6.3-astra/plan": {
+      "calls": 1,
+      "findings": 5
+    },
+    "muse-wonder-1.0/plan": {
+      "calls": 1,
+      "findings": 5
+    }
+  },
+  "gate": {
+    "fires": 252,
+    "skips": 55,
+    "usage_limit_skips": 44
+  }
+}
