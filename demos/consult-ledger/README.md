@@ -38,7 +38,9 @@ to write a summary if any key or string in it is not an enumerated label, a task
 ## Leak check
 
 `leak_check.py` reads the private ledger and each public file. It exits 1 if a file contains any consult id, row id,
-finding location, or run of eight words from a `claim`, `note` or `check_evidence` field. It runs before each commit and
+finding location or that location's file name (common names such as `README.md` excepted), omitted path, run of eight
+words from a `claim`, `note` or `check_evidence` field, or the whole of such a field when it is three to seven words.
+Words are case-folded Unicode word runs, matched exactly: a paraphrase passes. It runs before each commit and
 before the pull request body is posted. It is not run in CI, because CI has no copy of the ledger.
 
 ## Limits

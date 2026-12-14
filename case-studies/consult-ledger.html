@@ -73,7 +73,7 @@
                 <li><strong>One conductor.</strong> A single Claude Code session owns the task. It writes the plan or the diff and decides what to do with review.</li>
                 <li><strong>Blind reviewers.</strong> Reviewers are models from OpenAI, xAI and Google, plus Claude models run outside the conducting session. They get the brief and the files, not the conductor's own answer.</li>
                 <li><strong>Narrow by default.</strong> One reviewer per question, at most two unless I name more. The model that implemented a change never reviews it.</li>
-                <li><strong>An automated gate.</strong> Before a merge, a script sends diffs it marks as risky to one reviewer. If that call fails, the commit goes through unreviewed and the skip is logged; only a run of skips in a row blocks.</li>
+                <li><strong>An automated gate.</strong> Before a merge, a script sends diffs it marks as risky to one reviewer. If that call fails, the commit goes through unreviewed and the skip is logged. After three skips in a row, the next run blocks the commit.</li>
             </ul>
 
             <h2>Method</h2>
@@ -99,7 +99,7 @@
             <!-- ledger:table:gate:start -->
 <div class="table-scroll"><table class="results-table"><thead><tr><th>Gate</th><th>Count</th></tr></thead><tbody><tr><td>Times the gate ran</td><td>252</td></tr><tr><td>Runs that ended without a review (skip)</td><td>55</td></tr><tr><td>Of those, skipped on the usage limit</td><td>44</td></tr><tr><td>Share of runs without a review</td><td>22%</td></tr></tbody></table></div>
 <!-- ledger:table:gate:end -->
-            <p>A skipped gate run lets the commit through without review, so usage-limit skips cost the most there.</p>
+            <p>A skipped gate run lets the commit through without review. Of the <span data-ledger="gate.skips">55</span> skipped runs, <span data-ledger="gate.usage_limit_skips">44</span> hit the usage limit. The share without a review counts logged skips only, so it is a floor.</p>
 
             <h2>Worked catches</h2>
             <p>Two defects that reviewers found in the plan for this page, each fixed before the first build and pinned by a test you can run.</p>
@@ -115,10 +115,11 @@
                     <li>One grader, the owner, who often starts from the conductor's checks. Grades are not independent review.</li>
                     <li>Only <span data-ledger-rate="meta.graded|meta.findings">22%</span> of findings are graded, and I chose which to grade, so graded rows are not a random sample. For that reason the page reports no accuracy or false-alarm rate per model and ranks no model.</li>
                     <li>Model ids are dated snapshots. A seat can change model inside the window (the Grok seat moved to a lower tier when the subscription refused the higher one), so each id gets its own row. Models with fewer than ten calls are listed under the table, not in it.</li>
-                    <li>Wall time per call is the longest wall time recorded on that call's rows. It includes queueing and retries inside the call.</li>
+                    <li>Wall time per call is the longest wall time recorded on that call's rows.</li>
+                    <li>Share checked divides findings checked against the files by all findings, but only high-severity claims are sent for a file check, so it is not a check rate for high-severity claims. Claims that could not be checked are left out of the numerator.</li>
                     <li>No cost figures. The ledger records which subscription paid, not a price per call.</li>
                     <li>Dates are UTC. The summary is a snapshot taken on the build date; the ledger keeps growing.</li>
-                    <li>The ledger itself stays private: its free-text fields name files, clients and people. A local leak check fails the build if any id, location or run of eight words from those fields appears on this page, in the README or in <code>summary.json</code>.</li>
+                    <li>The ledger itself stays private: its free-text fields name files, clients and people. A local leak check fails the build if any consult or row id, file location or file name, omitted path, run of eight words from those fields, or whole field of three to seven words appears on this page, in the README or in <code>summary.json</code>. It matches words exactly, so a paraphrase would pass it.</li>
                 </ul>
             </details>
         </div>

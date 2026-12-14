@@ -139,3 +139,32 @@ def test_leak_check_flags_planted_strings(tmp_path, planted):
 def test_leak_check_passes_clean_page(tmp_path):
     proc = _leak(tmp_path, "<p>The invoice was paid. A bakery opened in march.</p>")
     assert proc.returncode == 0, proc.stdout + proc.stderr
+
+
+def _leak_rows(tmp_path, rows, page_text):
+    ledger = tmp_path / "ledger.jsonl"
+    ledger.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    page = tmp_path / "page.html"
+    page.write_text(page_text)
+    return subprocess.run([sys.executable, str(HERE / "leak_check.py"), str(ledger), str(page)],
+                          capture_output=True, text=True)
+
+
+@pytest.mark.parametrize("row,planted", [
+    ({"claim": "harbor bakery double billing"}, "<p>Found: Harbor Bakery double-billing.</p>"),
+    ({"note": "zürich ledger überzahlt"}, "<p>the Zürich ledger überzahlt again</p>"),
+    ({"claim": "die rechnung für die bäckerei wurde im märz doppelt bezahlt worden"},
+     "<p>die Rechnung für die Bäckerei wurde im März doppelt bezahlt</p>"),
+    ({"omitted_paths": ["clients/harbor/secret-ledger.md"]}, "<p>skipped clients/harbor/secret-ledger.md</p>"),
+    ({"location": "clients/harbor/invoice_reconcile.py:40"}, "<p>see invoice_reconcile.py</p>"),
+])
+def test_leak_check_catches_review_gaps(tmp_path, row, planted):
+    base = {"kind": "finding", "consult_id": "2026-01-01T00:00:00Z-1", "row_id": "2026-01-01T00:00:00Z-1#F1"}
+    proc = _leak_rows(tmp_path, [{**base, **row}], f"<p>clean intro</p>{planted}")
+    assert proc.returncode == 1, proc.stdout
+
+
+def test_leak_check_ignores_two_word_fields(tmp_path):
+    base = {"kind": "finding", "consult_id": "2026-01-01T00:00:00Z-1", "row_id": "2026-01-01T00:00:00Z-1#F1"}
+    proc = _leak_rows(tmp_path, [{**base, "claim": "tests pass"}], "<p>All tests pass.</p>")
+    assert proc.returncode == 0, proc.stdout

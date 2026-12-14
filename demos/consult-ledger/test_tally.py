@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("tally", HERE / "tally.py")
 tally = importlib.util.module_from_spec(spec)
@@ -205,3 +207,37 @@ def test_export_model_ids(tmp_path):
     assert ids["seats"] == {"sol": "gpt-6.1-sol", "fable": "claude-fable-5-2"}
     assert ids["ids"] == {"gpt-6.1-sol": "Sol 6.1", "claude-fable-5-2": "Fable 5.2",
                           "gemini-4-carbon-medium": "Carbon 4 (medium)", "grok-4.7-high": "Grok 4.7 (high)"}
+
+
+@pytest.mark.parametrize("field,value", [
+    ("verdict", ["approve"]),
+    ("consult_id", {"a": 1}),
+    ("row_id", ["x"]),
+    ("severity", ["high"]),
+    ("task_type", ["plan"]),
+    ("rung", {"check": 1}),
+    ("seat", ["sol"]),
+    ("model", ["gpt-6.1-sol"]),
+])
+def test_unhashable_field_values_do_not_crash(field, value):
+    rows = [finding("a", 1, **{field: value}), finding("b", 1)]
+    s = tally.build_summary(rows, MODEL_IDS)
+    assert s["meta"]["findings"] == 2
+    assert tally.allowlist_violations(s, MODEL_IDS) == []
+
+
+@pytest.mark.parametrize("field", ["corrects", "checks", "check", "outcome"])
+def test_unhashable_correction_and_check_values_do_not_crash(field):
+    bad_corr = correction("a", 1, "real", "2026-12-03T00:00:00Z")
+    bad_check = check("a", 1, "checked-true")
+    (bad_corr if field in ("corrects", "outcome") else bad_check)[field] = ["x"]
+    s = tally.build_summary([finding("a", 1), bad_corr, bad_check], MODEL_IDS)
+    assert s["meta"]["findings"] == 1
+    assert tally.allowlist_violations(s, MODEL_IDS) == []
+
+
+@pytest.mark.parametrize("wall", [float("inf"), float("-inf"), float("nan"), True, "12"])
+def test_non_finite_or_bool_wall_is_ignored(wall):
+    rows = [finding("a", 1, wall_seconds=wall), finding("b", 1, wall_seconds=30)]
+    s = tally.build_summary(rows, MODEL_IDS)
+    assert s["by_model"]["gpt-6.1-sol"]["wall_s_median"] == 30

@@ -13,6 +13,7 @@ from any ledger row is written out.
 import argparse
 import collections
 import json
+import math
 import re
 import statistics
 import sys
@@ -43,6 +44,34 @@ GATE_FIELDS = ("fires", "skips", "usage_limit_skips")
 FIELDS = set(MODEL_FIELDS) | set(TASK_FIELDS) | set(META_FIELDS) | set(GATE_FIELDS) | {
     "meta", "by_model", "by_model_task", "gate",
 }
+
+
+KEY_FIELDS = ("consult_id", "row_id", "corrects", "checks")
+LABEL_FIELDS = ("kind", "verdict", "severity", "task_type", "rung", "seat", "model", "outcome", "check")
+
+
+def _clean(raw):
+    """Copy of a row whose join keys are str or None and whose label fields are str or None.
+
+    A key that is not a string is turned into a stable string so rows still group; a label
+    that is not a string becomes None (it then counts as missing or other).
+    """
+    row = dict(raw)
+    for f in KEY_FIELDS:
+        v = row.get(f)
+        if v is not None and not isinstance(v, str):
+            row[f] = json.dumps(v, sort_keys=True, default=str)
+    for f in LABEL_FIELDS:
+        if not isinstance(row.get(f), str):
+            row[f] = None
+    return row
+
+
+def _wall(value):
+    """A wall time in seconds, or None when it is not a finite real number (bools excluded)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return None
+    return value
 
 
 def label_for(model_id):
@@ -106,7 +135,7 @@ def _call_status(rows):
 def _walls(calls):
     walls = []
     for rows in calls.values():
-        values = [r.get("wall_seconds") for r in rows if isinstance(r.get("wall_seconds"), (int, float))]
+        values = [w for w in (_wall(r.get("wall_seconds")) for r in rows) if w is not None]
         if values:
             walls.append(max(values))
     walls.sort()
@@ -123,7 +152,7 @@ def build_summary(rows, model_ids, unparseable=0):
     n_rows = 0
     for i, raw in enumerate(rows):
         n_rows += 1
-        row = dict(raw)
+        row = _clean(raw)
         row["_kind"] = kind = _kind(row)
         date = _date(row.get("ts"))
         if date:
