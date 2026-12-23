@@ -741,3 +741,138 @@ button:focus-visible {
     overflow-x: auto;
 }
 .table-scroll + p { margin-top: 1rem; }
+
+/* Case study: technical subsections and the before-and-after sample */
+.cs-prose h3 {
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: rgb(var(--stone-50));
+    margin: 2.25rem 0 0.75rem;
+}
+
+.cs-prose .cs-divider {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgb(var(--line-strong));
+}
+
+.cs-prose a.btn-primary,
+.cs-prose a.btn-secondary {
+    text-decoration: none;
+}
+
+.cs-prose a.btn-secondary {
+    color: rgb(var(--stone-100));
+}
+
+.cs-prose .link-row {
+    align-items: center;
+}
+
+.doc-sample {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .doc-sample {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.doc-page,
+.doc-fields {
+    border-radius: 0.625rem;
+    padding: 1.25rem;
+    font-size: 0.875rem;
+}
+
+.doc-page {
+    background: rgb(var(--stone-100));
+}
+
+.cs-prose .doc-page p,
+.cs-prose .doc-page td,
+.cs-prose .doc-page th {
+    color: rgb(var(--stone-800));
+    line-height: 1.5;
+}
+
+.cs-prose .doc-page p + p {
+    margin-top: 0.25rem;
+}
+
+.cs-prose .doc-page .doc-gap {
+    margin-block: 1rem;
+}
+
+.cs-prose .doc-page .doc-vendor {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.doc-page table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.doc-page th,
+.doc-page td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgb(var(--stone-300));
+}
+
+.doc-page th:last-child,
+.doc-page td:last-child {
+    text-align: right;
+    padding-left: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.doc-page .doc-total td {
+    font-weight: 700;
+    border-bottom: 0;
+}
+
+.doc-fields {
+    background: rgb(var(--bg-raised));
+    border: 1px solid rgb(var(--clay-800));
+}
+
+.cs-prose .doc-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.cs-prose .doc-page .doc-label {
+    color: rgb(var(--clay-800));
+}
+
+.cs-prose .doc-fields .doc-label {
+    color: rgb(var(--clay-300));
+}
+
+.doc-fields dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgb(var(--line));
+}
+
+.doc-fields dl > div:last-child {
+    border-bottom: 0;
+}
+
+.doc-fields dt {
+    color: rgb(var(--ink-faint));
+}
+
+.doc-fields dd {
+    color: rgb(var(--stone-50));
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}

@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DocExtract case study | Cayman Roden</title>
-    <meta name="description" content="How DocExtract extracts structured fields with a two-pass Claude pipeline and replays committed fixtures in CI: 95.5% field-level accuracy on a 28-fixture offline replay.">
+    <meta name="description" content="DocExtract reads invoices, receipts and bank statements and returns the details as clean, checked data. See a before-and-after sample and how it was tested.">
     <link rel="canonical" href="https://chunkytortoise.github.io/case-studies/docextract.html">
     <meta property="og:title" content="DocExtract case study | Cayman Roden">
-    <meta property="og:description" content="How DocExtract extracts structured fields with a two-pass Claude pipeline and replays committed fixtures in CI: 95.5% field-level accuracy on a 28-fixture offline replay.">
+    <meta property="og:description" content="DocExtract reads invoices, receipts and bank statements and returns the details as clean, checked data. See a before-and-after sample and how it was tested.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chunkytortoise.github.io/case-studies/docextract.html">
     <meta property="og:image" content="https://chunkytortoise.github.io/assets/og-image.png">
@@ -16,7 +16,7 @@
     <meta property="og:image:alt" content="Cayman Roden, AI Engineer: production LLM systems with evals and guardrails.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="DocExtract case study | Cayman Roden">
-    <meta name="twitter:description" content="How DocExtract extracts structured fields with a two-pass Claude pipeline and replays committed fixtures in CI: 95.5% field-level accuracy on a 28-fixture offline replay.">
+    <meta name="twitter:description" content="DocExtract reads invoices, receipts and bank statements and returns the details as clean, checked data. See a before-and-after sample and how it was tested.">
     <meta name="twitter:image" content="https://chunkytortoise.github.io/assets/og-image.png">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="stylesheet" href="../tw.css">
@@ -64,15 +64,59 @@
 
     <main id="main" class="site-wrap-narrow py-14 md:py-20">
         <p class="kicker mb-3"><a href="../projects.html" class="hover:underline">Work</a> / DocExtract</p>
-        <h1 class="section-title mb-5">DocExtract: document extraction with an eval gate in CI</h1>
-        <p class="lede mb-6">Turning PDFs and scans into validated, searchable records, with an extraction eval that runs as a check on every relevant pull request.</p>
+        <h1 class="section-title mb-5">DocExtract reads your invoices, receipts and bank statements and hands back clean data</h1>
+        <p class="lede mb-6">Give it a PDF or a scan. It finds the details you would otherwise type by hand, such as who sent it, what is owed and when it is due, checks them, and saves them so you can search them later.</p>
         <p class="mb-6"><span class="chip chip-clay">Paid engagement for a confidential client</span></p>
-        <div class="link-row mb-4"><a href="https://github.com/ChunkyTortoise/docextract" class="btn-primary" target="_blank" rel="noopener noreferrer">Code</a><code class="cmd">python scripts/eval_offline_replay.py --floor 0.85</code></div>
+        <p class="mb-4"><a href="mailto:caymanroden@gmail.com?subject=Document%20extraction" class="btn-primary">Email me about your documents</a></p>
         <div class="cs-prose">
-            <h2>Problem</h2>
+            <h2>Before and after</h2>
+            <figure class="figure">
+                <div class="doc-sample">
+                    <div class="doc-page">
+                        <p class="doc-label">Before: the invoice</p>
+                        <p class="doc-vendor">Acme Technology Solutions</p>
+                        <p>123 Innovation Drive, San Francisco, CA 94102</p>
+                        <p class="doc-gap">Invoice INV-2024-00847<br>Billed to TechCorp Enterprises<br>Date: November 15, 2024<br>Due: December 15, 2024 (Net 30)</p>
+                        <table>
+                            <thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
+                            <tbody>
+                                <tr><td>API Integration Services, 1 at $3,500.00</td><td>$3,500.00</td></tr>
+                                <tr><td>Technical Documentation, 5 at $270.00</td><td>$1,350.00</td></tr>
+                                <tr><td>Subtotal</td><td>$4,850.00</td></tr>
+                                <tr><td>Tax</td><td>$436.50</td></tr>
+                                <tr class="doc-total"><td>Total</td><td>$5,286.50</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="doc-fields">
+                        <p class="doc-label">After: the details, ready to use</p>
+                        <dl>
+                            <div><dt>Invoice number</dt><dd>INV-2024-00847</dd></div>
+                            <div><dt>From</dt><dd>Acme Technology Solutions</dd></div>
+                            <div><dt>Billed to</dt><dd>TechCorp Enterprises</dd></div>
+                            <div><dt>Invoice date</dt><dd>2024-11-15</dd></div>
+                            <div><dt>Due date</dt><dd>2024-12-15</dd></div>
+                            <div><dt>Line items</dt><dd>2</dd></div>
+                            <div><dt>Subtotal</dt><dd>$4,850.00</dd></div>
+                            <div><dt>Tax</dt><dd>$436.50</dd></div>
+                            <div><dt>Total</dt><dd>$5,286.50</dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <figcaption>Made-up sample data, not a real company or customer. This is an illustration, not a live run.</figcaption>
+            </figure>
+
+            <h2>How accurate is it?</h2>
+            <p>On 28 saved test documents, the details it pulled out scored 95.5% against the correct answers, with the most important details counted twice. That figure is from an offline replay, which re-scores saved results. It is not a promise about your documents, so the first step would be a test on a few of yours.</p>
+
+            <h2 class="cs-divider">Technical details</h2>
+            <p>For engineers and hiring teams: how it is built, how it is tested, and what the numbers do and do not cover.</p>
+            <div class="link-row mt-4"><a href="https://github.com/ChunkyTortoise/docextract" class="btn-secondary" target="_blank" rel="noopener noreferrer">Code</a><code class="cmd">python scripts/eval_offline_replay.py --floor 0.85</code></div>
+
+            <h3>Problem</h3>
             <p>Document extraction looks easy in a demo and drifts in production. A prompt tweak or a model swap can quietly drop field accuracy on invoices, receipts and statements, and nobody notices until a downstream report is wrong. DocExtract was built under a paid client engagement that needed structured fields it could trust, plus evals that run as checks rather than as a one-off demo.</p>
 
-            <h2>Approach</h2>
+            <h3>Approach</h3>
             <ul>
                 <li><strong>Two-pass extraction.</strong> Pass 1 extracts fields with a confidence score. A correction pass runs only when confidence falls below a per-document-type threshold (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0003-two-pass-extraction.md" target="_blank" rel="noopener noreferrer">ADR-0003</a>).</li>
                 <li><strong>Cost-aware routing.</strong> Haiku classifies, Sonnet extracts, prompt caching covers system prompts, and a circuit breaker falls back to Haiku.</li>
@@ -82,13 +126,13 @@
                 <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor re-scores committed extraction outputs against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the outputs are frozen, this catches scorer, schema and fixture regressions; prompt and model changes are measured by a separate paid live eval job when an API key is configured.</li>
             </ul>
 
-            <h2>Architecture</h2>
+            <h3>Architecture</h3>
             <figure class="figure">
                 <img src="../assets/projects/docextract-architecture.svg" alt="DocExtract request path from upload through FastAPI, Redis and ARQ, classification, two-pass extraction, validation, embedding and pgvector storage to agentic RAG, plus a CI-only offline replay checked against an accuracy floor." width="960" height="500" loading="lazy">
                 <figcaption>Simplified from the mermaid diagram in the <a href="https://github.com/ChunkyTortoise/docextract#how-it-works" target="_blank" rel="noopener noreferrer">README</a>.</figcaption>
             </figure>
 
-            <h2>Results</h2>
+            <h3>Results</h3>
             <div class="table-scroll">
             <table class="results-table">
                 <thead><tr><th>Result</th><th>Value</th><th>Source</th></tr></thead>
@@ -105,7 +149,7 @@
                 <figcaption>Replay score by document type, generated from the replay output by <code>scripts/render_eval_chart.py</code>.</figcaption>
             </figure>
 
-            <h2>What I'd do next</h2>
+            <h3>What I'd do next</h3>
             <ul>
                 <li>Record prediction fixtures for the remaining lookup cases so the replay covers the whole eval dataset.</li>
                 <li>Run the held-out live protocol and publish live-model accuracy next to the replay score.</li>
@@ -113,7 +157,7 @@
                 <li>Replace modeled cost and latency with a metered benchmark run.</li>
             </ul>
 
-            <h2>Methodology &amp; limits</h2>
+            <h3>Methodology &amp; limits</h3>
             <details>
                 <summary>What the numbers cover</summary>
                 <ul>
