@@ -107,7 +107,7 @@
             </figure>
 
             <h2>How accurate is it?</h2>
-            <p>On 28 made-up text samples, the details it pulled out scored 95.5% against the correct answers. The most important details count twice, and a close answer earns part of the points. That figure is from an offline replay, which re-scores saved results, and it does not test reading scans. It is not a promise about your documents, so the first step would be a test on a few of yours.</p>
+            <p>I do not have a measured accuracy figure to give you. The project has a regression test for the scorer, on 28 fixture files. It shows that the scoring code still works, not how well a model reads documents. The first step would be a test on a few of yours.</p>
 
             <h2 class="cs-divider">Technical details</h2>
             <p>For engineers and hiring teams: how it is built, how it is tested, and what the numbers do and do not cover.</p>
@@ -123,12 +123,12 @@
                 <li><strong>Validated output.</strong> Pydantic v2 schemas reject malformed extractions before they're stored.</li>
                 <li><strong>Search over what was extracted.</strong> Embeddings go to Postgres with pgvector, and questions run through an agentic RAG loop over vector, BM25 and hybrid tools.</li>
                 <li><strong>Injection defense on both paths.</strong> Fencing, scanning and output sanitization on text and vision extraction (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0020-indirect-prompt-injection-defense.md" target="_blank" rel="noopener noreferrer">ADR-0020</a>).</li>
-                <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor re-scores committed extraction outputs against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the outputs are frozen, this catches scorer, schema and fixture regressions; prompt and model changes are measured by a separate paid live eval job when an API key is configured.</li>
+                <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor scores 28 fixture files against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the files are frozen, this catches scorer, schema and fixture regressions; prompt and model changes are measured by a separate paid live eval job when an API key is configured.</li>
             </ul>
 
             <h3>Architecture</h3>
             <figure class="figure">
-                <img src="../assets/projects/docextract-architecture.svg" alt="DocExtract request path from upload through FastAPI, Redis and ARQ, classification, two-pass extraction, validation, embedding and pgvector storage to agentic RAG, plus a CI-only offline replay checked against an accuracy floor." width="960" height="500" loading="lazy">
+                <img src="../assets/projects/docextract-architecture.svg" alt="DocExtract request path from upload through FastAPI, Redis and ARQ, classification, two-pass extraction, validation, embedding and pgvector storage to agentic RAG, plus a CI-only offline replay checked against a score floor." width="960" height="500" loading="lazy">
                 <figcaption>Simplified from the mermaid diagram in the <a href="https://github.com/ChunkyTortoise/docextract#how-it-works" target="_blank" rel="noopener noreferrer">README</a>.</figcaption>
             </figure>
 
@@ -137,21 +137,17 @@
             <table class="results-table">
                 <thead><tr><th>Result</th><th>Value</th><th>Source</th></tr></thead>
                 <tbody>
-                    <tr><td>Weighted field-level score (critical fields 2×)</td><td>95.5% on a 28-fixture offline replay</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/retrieval-extraction-evidence.md" target="_blank" rel="noopener noreferrer">evidence note</a></td></tr>
+                    <tr><td>Scorer regression test</td><td>Runs on 28 fixture files; not a measurement of a model</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/eval-boundary.md" target="_blank" rel="noopener noreferrer">what the evals cover</a></td></tr>
                     <tr><td>CI floor</td><td>0.85; the check also fails on a drop of more than 0.03 from baseline</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/.github/workflows/eval-gate.yml" target="_blank" rel="noopener noreferrer">eval-gate.yml</a></td></tr>
                     <tr><td>Regression caught</td><td>A demo branch that corrupted eight fixtures failed the check</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/eval-gate-proof.md" target="_blank" rel="noopener noreferrer">eval-gate proof</a></td></tr>
                     <tr><td>Eval authoring corpus</td><td>200 cases (150 golden, 50 adversarial)</td><td><a href="https://github.com/ChunkyTortoise/docextract/tree/main/evals" target="_blank" rel="noopener noreferrer">evals/</a></td></tr>
                 </tbody>
             </table>
             </div>
-            <figure class="figure mt-6">
-                <img src="../assets/projects/docextract-replay.svg" alt="Dot chart of weighted field-level accuracy per document type from the 28-fixture offline replay, with the 0.85 CI floor marked." width="720" height="374" loading="lazy">
-                <figcaption>Replay score by document type, generated from the replay output by <code>scripts/render_eval_chart.py</code>.</figcaption>
-            </figure>
 
             <h3>What I'd do next</h3>
             <ul>
-                <li>Record prediction fixtures for the remaining lookup cases so the replay covers the whole eval dataset.</li>
+                <li>Record model responses with their run log for all 72 lookup cases, so a replay score can say something about a model.</li>
                 <li>Run the held-out live protocol and publish live-model accuracy next to the replay score.</li>
                 <li>Measure retrieval recall, support and abstention on a labeled query set.</li>
                 <li>Replace modeled cost and latency with a metered benchmark run.</li>
@@ -161,8 +157,8 @@
             <details>
                 <summary>What the numbers cover</summary>
                 <ul>
-                    <li>The score is a deterministic replay of committed prediction fixtures, not a live-model grade and not F1. It gives partial credit: strings by normalized Levenshtein similarity, numbers within ±1%, and half credit for a value where null was expected. The 200-case authoring corpus is a separate population from the 28 scored fixtures.</li>
-                    <li>The replayed outputs are frozen, so a prompt or model change does not move the replay score. The paid live eval job measures those changes and runs only when an API key is configured in CI.</li>
+                    <li>The replay is a regression test for the scorer, on 28 fixture files whose origin is unconfirmed. It is not a live-model grade and not F1. It gives partial credit: strings by normalized Levenshtein similarity, numbers within ±1%, and half credit for a value where null was expected. The 200-case authoring corpus is a separate population from the 28 scored fixtures.</li>
+                    <li>The fixture files are frozen, so a prompt or model change does not move the replay score. The paid live eval job measures those changes and runs only when an API key is configured in CI.</li>
                     <li>Retrieval quality (recall, support, abstention) is not measured yet.</li>
                     <li>Branch protection on <code>main</code> requires the CI <code>test</code> check (since 2026-10-03). The weighted replay runs on eval-relevant pull requests and is not a universal required merge check.</li>
                     <li>Cost and latency figures in the repo are modeled until a metered run is committed.</li>
