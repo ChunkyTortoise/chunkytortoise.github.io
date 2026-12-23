@@ -123,7 +123,7 @@
                 <li><strong>Validated output.</strong> Pydantic v2 schemas reject malformed extractions before they're stored.</li>
                 <li><strong>Search over what was extracted.</strong> Embeddings go to Postgres with pgvector, and questions run through an agentic RAG loop over vector, BM25 and hybrid tools.</li>
                 <li><strong>Injection defense on both paths.</strong> Fencing, scanning and output sanitization on text and vision extraction (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0020-indirect-prompt-injection-defense.md" target="_blank" rel="noopener noreferrer">ADR-0020</a>).</li>
-                <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor scores 28 fixture files against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the files are frozen, this catches scorer, schema and fixture regressions; prompt and model changes are measured by a separate paid live eval job when an API key is configured.</li>
+                <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor scores 28 fixture files against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the files are frozen, this catches scorer, schema and fixture regressions; it does not measure prompt or model changes. A separate live-model eval job exists for those, but it needs a paid API key and has not passed in CI yet.</li>
             </ul>
 
             <h3>Architecture</h3>
@@ -158,9 +158,9 @@
                 <summary>What the numbers cover</summary>
                 <ul>
                     <li>The replay is a regression test for the scorer, on 28 fixture files whose origin is unconfirmed. It is not a live-model grade and not F1. It gives partial credit: strings by normalized Levenshtein similarity, numbers within ±1%, and half credit for a value where null was expected. The 200-case authoring corpus is a separate population from the 28 scored fixtures.</li>
-                    <li>The fixture files are frozen, so a prompt or model change does not move the replay score. The paid live eval job measures those changes and runs only when an API key is configured in CI.</li>
+                    <li>The fixture files are frozen, so a prompt or model change does not move the replay score. The live-model eval job is meant to measure those changes. It needs a paid API key and has not passed in CI yet.</li>
                     <li>Retrieval quality (recall, support, abstention) is not measured yet.</li>
-                    <li>Branch protection on <code>main</code> requires the CI <code>test</code> check (since 2026-10-03). The weighted replay runs on eval-relevant pull requests and is not a universal required merge check.</li>
+                    <li>Branch protection on <code>main</code> requires the CI <code>test</code> check (since 2026-10-03), and that check includes the replay with its score floor. The separate <code>eval-gate</code> workflow runs on eval-relevant pull requests, on pushes to <code>main</code> and daily, and is not a required check.</li>
                     <li>Cost and latency figures in the repo are modeled until a metered run is committed.</li>
                     <li>DocExtract was built under a paid client engagement; an authorized walkthrough is available on request.</li>
                     <li>Full detail: the <a href="https://github.com/ChunkyTortoise/docextract#methodology--limits" target="_blank" rel="noopener noreferrer">Methodology &amp; limits</a> section of the README.</li>
