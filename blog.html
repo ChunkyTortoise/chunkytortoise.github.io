@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog | Cayman Roden</title>
-    <meta name="description" content="Technical blog on LLM cost engineering, multi-agent orchestration, and RAG pipeline optimization. Real metrics from production AI systems.">
+    <meta name="description" content="Technical posts on contract testing, handoffs between bots and hybrid retrieval, with the limits of each.">
     <meta property="og:title" content="Blog | Cayman Roden">
-    <meta property="og:description" content="Technical blog on LLM cost engineering, multi-agent orchestration, and RAG pipelines. Real metrics from production systems.">
+    <meta property="og:description" content="Technical posts on contract testing, handoffs between bots and hybrid retrieval, with the limits of each.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chunkytortoise.github.io/blog.html">
     <link rel="canonical" href="https://chunkytortoise.github.io/blog.html">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Blog | Cayman Roden">
-    <meta name="twitter:description" content="Technical blog on LLM cost engineering, multi-agent orchestration, and RAG pipelines.">
+    <meta name="twitter:description" content="Technical posts on contract testing, handoffs between bots and hybrid retrieval, with the limits of each.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="tw.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +57,7 @@
 
     <main class="site-wrap-narrow py-14 md:py-20">
         <h1 class="section-title mb-5">Blog</h1>
-        <p class="lede mb-12">Technical writeups from building production AI systems and test automation frameworks.</p>
+        <p class="lede mb-12">Technical posts on contract testing, handoffs between bots and hybrid retrieval, with the limits of each.</p>
 
         <article class="surface p-7 md:p-8 mb-8">
             <div class="flex flex-wrap items-center gap-3 mb-4">
@@ -181,7 +181,7 @@
                 <p>The first query after document ingestion pays the cost of fitting the TF-IDF vocabulary and building both indices. Every subsequent query skips straight to retrieval.</p>
 
                 <h3>Prompt Engineering Lab: A/B Testing for RAG Prompts</h3>
-                <p>Different prompt templates produce dramatically different answers from the same retrieved context. "Answer concisely with citations" versus "Provide a detailed analysis with supporting evidence" can change both answer quality and token consumption by 2-3x.</p>
+                <p>Different prompt templates produce dramatically different answers from the same retrieved context. "Answer concisely with citations" versus "Provide a detailed analysis with supporting evidence" can change both answer quality and token use.</p>
 
                 <p>The system includes 5 built-in prompt templates and an A/B comparison mode. For any question, you can run two templates side-by-side against the same retrieval results and compare the outputs. The cost tracker records token usage per template, so you get hard numbers on the quality-cost tradeoff rather than guessing.</p>
 
@@ -197,11 +197,7 @@
                 </div>
 
                 <h3>Results</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
-                    <div class="blog-stat">
-                        <p class="num">94</p>
-                        <p class="label">Tests passing</p>
-                    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
                     <div class="blog-stat">
                         <p class="num">5 formats</p>
                         <p class="label">PDF, DOCX, TXT, MD, CSV</p>
@@ -218,11 +214,11 @@
                     <li><strong>Fusion did not beat BM25 here.</strong> On a small benchmark (15 queries, 3 demo documents, relevance judged by keyword), BM25 alone and the hybrid both scored 29.3% precision@5 and an 86.7% hit rate. That fits two indices that both match words. I have not measured it with an embedding model.</li>
                     <li><strong>RRF loses score magnitude.</strong> By converting to ranks, you lose how <em>much</em> better the #1 result is versus #2. If one result is overwhelmingly more relevant, RRF treats it the same as a marginal lead. For most document QA workloads this doesn't matter, but for tasks where confidence calibration is important, you'd want a learned fusion model instead.</li>
                     <li><strong>500-character chunks are opinionated.</strong> Legal documents, code files, and scientific papers all have different optimal chunk sizes. The system uses a single chunk size across all documents, which is a simplification. Per-format chunking would improve retrieval quality for mixed corpora.</li>
-                    <li><strong>No incremental index updates.</strong> Adding one document rebuilds both indices from scratch. For corpora under 10,000 chunks this completes in under a second. Beyond that, incremental index maintenance (e.g., streaming BM25 updates) would be worth implementing.</li>
+                    <li><strong>No incremental index updates.</strong> Adding one document rebuilds both indices from scratch. That is fine for small document sets. For large ones, incremental index maintenance (e.g., streaming BM25 updates) would be worth implementing.</li>
                 </ul>
 
                 <h3>Implementation access</h3>
-                <p>The DocQA Engine repository is private. An authorized walkthrough is available on request. For runnable public retrieval examples, see <a href="https://github.com/ChunkyTortoise/llm-reviewer-path" target="_blank" rel="noopener noreferrer">llm-reviewer-path</a>.</p>
+                <p>The DocQA Engine repository is private. An authorized walkthrough is available on request. For a public retrieval example that runs without an API key, see <a href="https://github.com/ChunkyTortoise/graphrag-demo" target="_blank" rel="noopener noreferrer">graphrag-demo</a> (archived).</p>
 
 
             </div>

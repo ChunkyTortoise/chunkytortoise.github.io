@@ -71,7 +71,7 @@
             <div class="blog-prose space-y-4">
                 <p>Third-party API boundaries are where integrations silently break. The SaaS vendor ships a new release, a field gets renamed, a previously optional key becomes required, and your system starts failing in production before any test catches it. Unit tests mock the HTTP layer entirely, so they cannot detect this. End-to-end tests hit the real API, but they are slow, flaky, and do not run in CI without live credentials. Contract testing sits between these two extremes: it verifies the shape of the API your code depends on, without making a live network call, and it produces a machine-readable artifact that the provider can run against their own implementation.</p>
 
-                <p>This post walks through consumer-driven contract testing using <strong>pact-python v3</strong>, the Python binding for the Pact specification. The examples come from real test code I wrote for a production integration against the GoHighLevel (GHL) CRM API v2. The consumer is a Python bot application; the provider is a third-party SaaS that we do not control. This is the exact scenario where contract testing pays off most.</p>
+                <p>This post walks through consumer-driven contract testing using <strong>pact-python v3</strong>, the Python binding for the Pact specification. The examples use the GoHighLevel (GHL) CRM API v2. The consumer is a Python bot application, and the provider is a third-party SaaS that the consumer's team does not control.</p>
 
                 <h2>What Contract Testing Is (and Why It Matters)</h2>
 
@@ -264,7 +264,6 @@
 
                 <p>Consumer-driven contract testing fills a gap that neither unit tests nor end-to-end tests cover: verifying the exact shape of a third-party API dependency without live credentials or network access. The pact-python v3 API is more verbose than earlier versions but more explicit about what is being contracted. The per-test Pact instance plus <code>write_file()</code> merge pattern works around the FFI limitation cleanly. And versioning the pact JSON as a build artifact gives you a diff-visible record of every contract change across your API integration's history.</p>
 
-                <p>For more on how this fits into a broader QA automation strategy - including end-to-end tests, performance benchmarks, and the full CI pipeline - see the <a href="../qa.html">QA portfolio page</a>.</p>
             </div>
         </div>
     </article>
