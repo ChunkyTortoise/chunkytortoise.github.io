@@ -6,7 +6,7 @@ Personal portfolio site for Cayman Roden (AI Engineer), built with Tailwind CSS 
 
 ## What this site demonstrates
 
-- **Working CI** - the [cmux interop demo](demos/cmux-interop/) ships 8 fail-closed controls exercised by [GitHub Actions](.github/workflows/cmux-interop-demo.yml) on every change
+- **Working CI** - the [cmux interop demo](demos/cmux-interop/) ships 8 fail-closed controls exercised by [GitHub Actions](.github/workflows/cmux-interop-demo.yml) on every change to the demo
 - **Technical writing** - [blog posts](https://chunkytortoise.github.io/blog.html) on contract testing with pact-python v3, handoffs between bots, and retrieval
 
 ## Repo layout
