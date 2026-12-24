@@ -107,7 +107,7 @@
                 <span class="chip chip-clay">RAG</span>
                 <span class="faint text-sm">February 2026</span>
             </div>
-            <h2 class="article-title mb-6">Why Single-Index RAG Fails and How Hybrid Retrieval Fixes It</h2>
+            <h2 class="article-title mb-6">Why Single-Index RAG Has Blind Spots, and How Rank Fusion Works</h2>
 
             <div class="blog-prose space-y-4">
                 <p>Most RAG tutorials show a simple pipeline: chunk documents, embed them, do a cosine similarity search, pass the top results to the LLM. It works for demos. It breaks in production. The problem is that a single retrieval method has systematic blind spots - dense embeddings miss exact keyword matches, and keyword search misses semantic paraphrases. I built a small hybrid retrieval system that merges two rankings. It uses BM25 and TF-IDF, which both match words, so it shows how the merging works but does not solve the paraphrase problem on its own. That takes an embedding model as the second index.</p>
