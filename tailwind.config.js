@@ -1,9 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 function clay(shade) {
-  return `rgb(var(--clay-${shade}) / <alpha-value>)`;
+  return `rgb(var(--act-${shade}) / <alpha-value>)`;
 }
 function stone(shade) {
-  return `rgb(var(--stone-${shade}) / <alpha-value>)`;
+  return `rgb(var(--tone-${shade}) / <alpha-value>)`;
 }
 
 const clayRamp = {
@@ -26,18 +26,18 @@ module.exports = {
         gray: stoneRamp,
       },
       fontFamily: {
-        sans: ['Hanken Grotesk', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Instrument Serif', 'Georgia', 'serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['Archivo', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Archivo', 'ui-sans-serif', 'sans-serif'],
+        mono: ['Courier Prime', 'Courier New', 'monospace'],
       },
       fontSize: {
         display: ['clamp(2.5rem, 6vw, 4.35rem)', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
         section: ['clamp(1.85rem, 3.4vw, 2.65rem)', { lineHeight: '1.15', letterSpacing: '-0.025em' }],
       },
       borderRadius: {
-        lg: '0.625rem',
-        xl: '0.625rem',
-        '2xl': '0.625rem',
+        lg: '4px',
+        xl: '4px',
+        '2xl': '4px',
       },
       letterSpacing: {
         tightest: '-0.03em',

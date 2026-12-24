@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="../tw.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
 
     <!-- Google Analytics 4 -->
@@ -35,7 +35,7 @@
     </script>
 </head>
 <body>
-    <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+    <a href="#main" class="skip-link">Skip to content</a>
     <nav class="site-nav" aria-label="Primary">
         <div class="site-wrap nav-inner">
             <a href="../index.html" class="wordmark">Cayman Roden</a>
@@ -63,7 +63,7 @@
     </script>
 
     <main id="main" class="site-wrap-narrow py-14 md:py-20">
-        <p class="kicker mb-3"><a href="../projects.html" class="hover:underline">Work</a> / DocExtract</p>
+        <p class="crumb mb-3"><a href="../projects.html" class="hover:underline">Work</a> / DocExtract</p>
         <h1 class="section-title mb-5">DocExtract reads your invoices, receipts and bank statements and hands back clean data</h1>
         <p class="lede mb-6">Give it a PDF or a scan. It finds the details you would otherwise type by hand, such as who sent it, what is owed and when it is due, checks them, and saves them so you can search them later.</p>
         <p class="mb-6"><span class="chip chip-clay">Paid engagement for a confidential client</span></p>
@@ -74,17 +74,17 @@
                 <div class="doc-sample">
                     <div class="doc-page">
                         <p class="doc-label">Before: the invoice</p>
-                        <p class="doc-vendor">Acme Technology Solutions</p>
+                        <p class="doc-vendor"><mark>Acme Technology Solutions</mark></p>
                         <p>123 Innovation Drive, San Francisco, CA 94102</p>
-                        <p class="doc-gap">Invoice INV-2024-00847<br>Billed to TechCorp Enterprises<br>Date: November 15, 2024<br>Due: December 15, 2024 (Net 30)</p>
+                        <p class="doc-gap">Invoice <mark>INV-2024-00847</mark><br>Billed to <mark>TechCorp Enterprises</mark><br>Date: <mark>November 15, 2024</mark><br>Due: <mark>December 15, 2024</mark> (Net 30)</p>
                         <table>
                             <thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
                             <tbody>
                                 <tr><td>API Integration Services, 1 at $3,500.00</td><td>$3,500.00</td></tr>
                                 <tr><td>Technical Documentation, 5 at $270.00</td><td>$1,350.00</td></tr>
-                                <tr><td>Subtotal</td><td>$4,850.00</td></tr>
-                                <tr><td>Tax</td><td>$436.50</td></tr>
-                                <tr class="doc-total"><td>Total</td><td>$5,286.50</td></tr>
+                                <tr><td>Subtotal</td><td><mark>$4,850.00</mark></td></tr>
+                                <tr><td>Tax</td><td><mark>$436.50</mark></td></tr>
+                                <tr class="doc-total"><td>Total</td><td><mark>$5,286.50</mark></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -103,7 +103,7 @@
                         </dl>
                     </div>
                 </div>
-                <figcaption>Made-up sample data, not a real company or customer. This is an illustration, not a live run.</figcaption>
+                <figcaption>Yellow is the text each detail came from. Made-up sample data, not a real company or customer. This is an illustration, not a live run.</figcaption>
             </figure>
 
             <h2>How accurate is it?</h2>
@@ -171,10 +171,9 @@
 
         <section>
             <div class="site-wrap py-16 md:py-20">
-                <div class="surface-accent p-7 md:p-10 grid lg:grid-cols-12 gap-8 items-center">
+                <div class="surface-accent pt-10 grid lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-6">
-                        <p class="kicker mb-3">Contact</p>
-                        <h2 class="section-title mb-3">Open to contract or full-time AI Engineer roles</h2>
+                        <h2 class="section-title mb-3">Open to contract or <span class="nobr">full-time</span> AI Engineer roles</h2>
                         <p class="muted">US remote. Applied AI, AI backend and LLM platform teams.</p>
                     </div>
                     <div class="lg:col-span-6 flex flex-wrap gap-3 lg:justify-end">
