@@ -79,7 +79,7 @@
 
                 <p>This matters most at third-party boundaries for a specific reason: you cannot add a test to the vendor's CI pipeline. You can only write tests on your side. Contract testing gives you a way to express those expectations precisely and replay them cheaply, and it gives you a portable artifact you can verify against a provider sandbox when the provider pushes an update.</p>
 
-                <p>The failure mode it prevents is subtle: a provider changes a response field from <code>"contactId"</code> to <code>"contact_id"</code>. Your integration code references the old key. Nothing raises an exception - you just get <code>None</code> where you expected a string, and a downstream database write silently stores a null. Contract tests catch this at the shape-verification stage, not in production.</p>
+                <p>The failure mode it targets is subtle: a provider changes a response field from <code>"contactId"</code> to <code>"contact_id"</code>. Your integration code references the old key. Nothing raises an exception - you just get <code>None</code> where you expected a string, and a downstream database write silently stores a null. Provider verification catches this when it next runs against the provider or its sandbox. Consumer tests alone do not.</p>
 
                 <h2>Consumer vs Provider Contracts</h2>
 
@@ -164,7 +164,7 @@
 
                 <h2>An Interesting Edge Case: Testing Error Envelopes</h2>
 
-                <p>When the GHL API returns a 404, most HTTP clients raise an exception. The example client here does not - it catches non-retryable <code>HTTPStatusError</code> and converts it into an error envelope: <code>{"success": False, "error": ..., "status_code": 404}</code>. This is a deliberate design choice that makes the calling code simpler: every response has the same shape, and you check <code>result["success"]</code> rather than catching exceptions everywhere.</p>
+                <p>When the GHL API returns a 404, many Python clients call <code>raise_for_status()</code> and let the exception propagate. The example client here does not: it catches non-retryable <code>HTTPStatusError</code> and converts it into an error envelope: <code>{"success": False, "error": ..., "status_code": 404}</code>. This is a deliberate design choice that makes the calling code simpler: every success or non-retryable error comes back as an envelope with a <code>success</code> flag, and you check <code>result["success"]</code> rather than catching an exception for each 4xx.</p>
 
                 <p>Contract testing this behavior requires you to contract the provider-side 404 response <em>and</em> assert the client-side envelope transformation separately:</p>
 
