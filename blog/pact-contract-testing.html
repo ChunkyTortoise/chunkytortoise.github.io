@@ -77,7 +77,7 @@
 
                 <p>A contract is a record of what interactions the consumer expects from the provider: which endpoints it calls, what request shape it sends, and what response shape it needs back. The consumer owns the contract definition. The provider verifies it. Neither side needs the other to be running during their respective test runs.</p>
 
-                <p>This matters most at third-party boundaries for a specific reason: you cannot add a test to the vendor's CI pipeline. You can only write tests on your side. Contract testing gives you a way to express those expectations precisely and replay them cheaply, and it gives you a portable artifact you can re-run whenever the provider pushes an update, with or without live credentials.</p>
+                <p>This matters most at third-party boundaries for a specific reason: you cannot add a test to the vendor's CI pipeline. You can only write tests on your side. Contract testing gives you a way to express those expectations precisely and replay them cheaply, and it gives you a portable artifact you can verify against a provider sandbox when the provider pushes an update.</p>
 
                 <p>The failure mode it prevents is subtle: a provider changes a response field from <code>"contactId"</code> to <code>"contact_id"</code>. Your integration code references the old key. Nothing raises an exception - you just get <code>None</code> where you expected a string, and a downstream database write silently stores a null. Contract tests catch this at the shape-verification stage, not in production.</p>
 
@@ -197,7 +197,7 @@
 
                 <h2>The FFI Limitation and the Per-Test Merge Pattern</h2>
 
-                <p>pact-python v3 is built on the Pact FFI (foreign function interface), a Rust-based shared library that handles the mock server lifecycle. The FFI has a constraint: you cannot safely reuse a single <code>Pact</code> instance across multiple test functions. Attempting to define a second interaction on an already-served pact produces undefined behavior or silently overwrites the previous interaction, depending on the FFI version.</p>
+                <p>pact-python v3 is built on the Pact FFI (foreign function interface), a Rust-based shared library that handles the mock server lifecycle. The FFI has a constraint: you cannot reuse a single <code>Pact</code> instance across multiple test functions. Defining another interaction on a pact that has already been served raises a <code>RuntimeError</code> (checked on pact-python 3.4.1).</p>
 
                 <p>The naive workaround is to create one large pact file with all interactions pre-defined before any test runs. This forces you to define every interaction in one place and makes tests harder to read and isolate.</p>
 
