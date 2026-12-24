@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="tw.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <!-- Google Analytics 4 -->
@@ -58,7 +58,7 @@
     </script>
 </head>
 <body>
-    <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+    <a href="#main" class="skip-link">Skip to content</a>
     <nav class="site-nav" aria-label="Primary">
         <div class="site-wrap nav-inner">
             <a href="index.html" class="wordmark">Cayman Roden</a>
@@ -86,7 +86,6 @@
     </script>
 
     <main id="main" class="site-wrap-narrow py-14 md:py-20">
-        <p class="kicker mb-3">About</p>
         <h1 class="section-title mb-5">From client operations to LLM systems that hold up in production</h1>
         <div class="cs-prose">
             <p>I spent 10 years in client-facing operations before moving into AI engineering. That background is why I care about the unglamorous parts of LLM systems: what happens when the model is wrong, when a lead writes in Spanish, or when a prompt change quietly drops accuracy.</p>
@@ -119,19 +118,19 @@
             <h2 class="card-title mb-5">Stack</h2>
             <div class="grid md:grid-cols-2 gap-5 text-sm">
                 <div>
-                    <h3 class="kicker mb-2">LLMs and orchestration</h3>
+                    <h3 class="font-semibold mb-2">LLMs and orchestration</h3>
                     <p class="muted">Claude API, OpenAI API, Gemini API, MCP, RAG, agent workflows, tool use, structured output, prompt caching</p>
                 </div>
                 <div>
-                    <h3 class="kicker mb-2">Evaluation and safety</h3>
+                    <h3 class="font-semibold mb-2">Evaluation and safety</h3>
                     <p class="muted">pytest, offline fixture replays, RAGAS, LLM-as-judge, Promptfoo, adversarial and prompt-injection sets, pre-registered experiments</p>
                 </div>
                 <div>
-                    <h3 class="kicker mb-2">Backend and data</h3>
+                    <h3 class="font-semibold mb-2">Backend and data</h3>
                     <p class="muted">Python, FastAPI, PostgreSQL, pgvector, Redis, ARQ, Docker, BM25 and hybrid retrieval, GoHighLevel CRM integration</p>
                 </div>
                 <div>
-                    <h3 class="kicker mb-2">Delivery and operations</h3>
+                    <h3 class="font-semibold mb-2">Delivery and operations</h3>
                     <p class="muted">GitHub Actions CI, OpenTelemetry, structured logging, Terraform and Kubernetes manifests, runbooks and handoff docs</p>
                 </div>
             </div>
@@ -140,10 +139,9 @@
 
         <section>
             <div class="site-wrap py-16 md:py-20">
-                <div class="surface-accent p-7 md:p-10 grid lg:grid-cols-12 gap-8 items-center">
+                <div class="surface-accent pt-10 grid lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-6">
-                        <p class="kicker mb-3">Contact</p>
-                        <h2 class="section-title mb-3">Open to contract or full-time AI Engineer roles</h2>
+                        <h2 class="section-title mb-3">Open to contract or <span class="nobr">full-time</span> AI Engineer roles</h2>
                         <p class="muted">US remote. Applied AI, AI backend and LLM platform teams.</p>
                     </div>
                     <div class="lg:col-span-6 flex flex-wrap gap-3 lg:justify-end">
