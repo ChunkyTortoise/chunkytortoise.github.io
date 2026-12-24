@@ -65,7 +65,7 @@
     <main id="main" class="site-wrap-narrow py-14 md:py-20">
         <p class="crumb mb-3"><a href="../projects.html" class="hover:underline">Work</a> / DocExtract</p>
         <h1 class="section-title mb-5">DocExtract reads your invoices, receipts and bank statements and returns the details as fields</h1>
-        <p class="lede mb-6">Give it a PDF or a scan. It finds the details you would otherwise type by hand, such as who sent it, what is owed and when it is due, checks them, and saves them so you can search them later.</p>
+        <p class="lede mb-6">Give it a PDF or a scan. It finds the details you would otherwise type by hand, such as who sent it, what is owed and when it is due, checks them, and saves them so you can find the document again by searching its text.</p>
         <p class="mb-6"><span class="chip chip-clay">Paid engagement for a confidential client</span></p>
         <p class="mb-4"><a href="mailto:caymanroden@gmail.com?subject=Document%20extraction" class="btn-primary">Email me about your documents</a></p>
         <div class="cs-prose">
@@ -103,7 +103,7 @@
                         </dl>
                     </div>
                 </div>
-                <figcaption>Yellow is the text each detail came from. Made-up sample data, not a real company or customer. This is an illustration, not a live run.</figcaption>
+                <figcaption>Yellow marks the text behind each detail except the line-item count. Made-up sample data, not a real company or customer. This is an illustration, not a live run.</figcaption>
             </figure>
 
             <h2>How accurate is it?</h2>
@@ -121,8 +121,8 @@
                 <li><strong>Two-pass extraction.</strong> Pass 1 extracts fields with a confidence score. The model reports that score about its own answer, and it is not calibrated. A correction pass runs only when the score falls below a per-document-type threshold. How often it runs, and how much it helps, is not measured (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0003-two-pass-extraction.md" target="_blank" rel="noopener noreferrer">ADR-0003</a>).</li>
                 <li><strong>Cost-aware routing.</strong> Haiku classifies, Sonnet extracts, and prompt caching covers system prompts. On temporary API errors classification falls back to Sonnet and the correction pass falls back to Haiku. An API error in the first extraction pass fails the job. After repeated correction errors on Sonnet, a circuit breaker also sends first passes to Haiku until Sonnet can be tried again.</li>
                 <li><strong>Validated output.</strong> For document types with a schema, the model is asked again when an answer fails Pydantic v2 validation. If the final output still fails, the record is stored and marked for a person to review. A record that fits the schema also goes to review when confidence is low, an invoice or purchase order total is above 10,000, dates conflict or no identifying number was found.</li>
-                <li><strong>Search over what was extracted.</strong> Embeddings go to Postgres with pgvector, and questions run through an agentic RAG loop over vector, BM25 and hybrid tools.</li>
-                <li><strong>Injection defense on both paths.</strong> Fencing, scanning and output sanitization on text and vision extraction (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0020-indirect-prompt-injection-defense.md" target="_blank" rel="noopener noreferrer">ADR-0020</a>).</li>
+                <li><strong>Search over the start of each document's text.</strong> The first 2,000 characters are embedded into Postgres with pgvector, keyword search covers the first 5,000, and questions run through an agentic RAG loop over vector, BM25 and hybrid tools.</li>
+                <li><strong>Injection defense.</strong> Document text is fenced and scanned before extraction, and known exfiltration keys are stripped from the output. A scan hit is logged and does not block the job. Vision extraction is off by default; it strips the same kind of keys, but the image itself cannot be fenced (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0020-indirect-prompt-injection-defense.md" target="_blank" rel="noopener noreferrer">ADR-0020</a>).</li>
                 <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor scores 28 fixture files against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the files are frozen, this catches scorer and fixture regressions, and a separate test checks the same files against the schemas. Neither measures prompt or model changes. A separate live-model eval job exists for those, but it needs a paid API key and has not passed in CI yet.</li>
             </ul>
 
@@ -157,7 +157,7 @@
             <details>
                 <summary>What the numbers cover</summary>
                 <ul>
-                    <li>The replay is a regression test for the scorer, on 28 fixture files whose origin is unconfirmed. It is not a live-model grade and not F1. It gives partial credit: strings by normalized Levenshtein similarity and numbers within ±1%. A value where null was expected earns nothing. The 200-case authoring corpus is a separate population from the 28 scored fixtures.</li>
+                    <li>The replay is a regression test for the scorer, on 28 fixture files whose origin is unconfirmed. It is not a live-model grade and not F1. It gives partial credit: strings by normalized Levenshtein similarity and numbers within ±1%. A value where null was expected earns nothing. All 28 scored fixtures are also cases in the 200-case authoring corpus. The other 172 are not scored.</li>
                     <li>The fixture files are frozen, so a prompt or model change does not move the replay score. The live-model eval job is meant to measure those changes. It needs a paid API key and has not passed in CI yet.</li>
                     <li>Retrieval quality (recall, support, abstention) is not measured yet.</li>
                     <li>Only the first 8,000 characters of a document are sent for extraction. Text after that is not read, and the record does not say so.</li>
