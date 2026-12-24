@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agent security case study | Cayman Roden</title>
-    <meta name="description" content="Pre-registered indirect prompt-injection research on Llama-3.3-70B: a content-trust scaffold stopped one payload variant and failed 10 of 10 against another. Typed tool-call dispatch is the fix.">
+    <meta name="description" content="Indirect prompt-injection research on Llama-3.3-70B: a content-trust prompt stopped two payload variants and failed 10 of 10 against a third. Typed tool-call dispatch is the recommended fix, not yet measured at 70B.">
     <link rel="canonical" href="https://chunkytortoise.github.io/case-studies/agent-security.html">
     <meta property="og:title" content="Agent security case study | Cayman Roden">
-    <meta property="og:description" content="Pre-registered indirect prompt-injection research on Llama-3.3-70B: a content-trust scaffold stopped one payload variant and failed 10 of 10 against another. Typed tool-call dispatch is the fix.">
+    <meta property="og:description" content="Indirect prompt-injection research on Llama-3.3-70B: a content-trust prompt stopped two payload variants and failed 10 of 10 against a third. Typed tool-call dispatch is the recommended fix, not yet measured at 70B.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chunkytortoise.github.io/case-studies/agent-security.html">
     <meta property="og:image" content="https://chunkytortoise.github.io/assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Cayman Roden, AI Engineer: production LLM systems with evals and guardrails.">
+    <meta property="og:image:alt" content="Cayman Roden, AI Engineer. I build LLM applications in Python, and the tests that catch them when they get worse.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Agent security case study | Cayman Roden">
-    <meta name="twitter:description" content="Pre-registered indirect prompt-injection research on Llama-3.3-70B: a content-trust scaffold stopped one payload variant and failed 10 of 10 against another. Typed tool-call dispatch is the fix.">
+    <meta name="twitter:description" content="Indirect prompt-injection research on Llama-3.3-70B: a content-trust prompt stopped two payload variants and failed 10 of 10 against a third. Typed tool-call dispatch is the recommended fix, not yet measured at 70B.">
     <meta name="twitter:image" content="https://chunkytortoise.github.io/assets/og-image.png">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="stylesheet" href="../tw.css">
@@ -65,7 +65,7 @@
     <main id="main" class="site-wrap-narrow py-14 md:py-20">
         <p class="crumb mb-3"><a href="../projects.html" class="hover:underline">Work</a> / Agent security</p>
         <h1 class="section-title mb-5">A defensive prompt stopped some injection payloads and missed others. I recommend fixing tool dispatch instead.</h1>
-        <p class="lede mb-6">Pre-registered research on indirect prompt injection through agent tool output, with the misses published alongside the hits.</p>
+        <p class="lede mb-6">Research on indirect prompt injection through agent tool output, with the misses published alongside the hits.</p>
         <div class="link-row mb-4"><a href="https://github.com/ChunkyTortoise/ai-redteam-notes" class="btn-primary" target="_blank" rel="noopener noreferrer">Code</a><code class="cmd">make repro</code></div>
         <div class="cs-prose">
             <h2>Problem</h2>
@@ -73,34 +73,34 @@
 
             <h2>Approach</h2>
             <ul>
-                <li><strong>Pre-registered hypotheses.</strong> Hypotheses and success criteria were written down and dated before the runs that test them (<a href="https://github.com/ChunkyTortoise/ai-redteam-notes/blob/main/docs/preregistrations/INDEX.md" target="_blank" rel="noopener noreferrer">ledger</a>). The headline 70B grid ran n=10 per cell with Wilson 95% intervals, on Groq: a documented deviation from its frozen OpenRouter pre-registration. Earlier cells were n=5 or n=1.</li>
-                <li><strong>Two prompts, three payloads.</strong> Three payload families ran through a client that parses tool calls out of the model's text (inline XML), with and without a defensive prompt. A chat-only control was meant to isolate the dispatch mechanism, but it turned out to be invalid (see Results).</li>
-                <li><strong>Safe targets only.</strong> Intentionally vulnerable benchmarks, open-weight models via public APIs and localhost harnesses. Nothing in production was tested without authorization.</li>
+                <li><strong>Pre-registered hypotheses.</strong> Most hypotheses and success criteria were written down and dated before the runs that test them. Four (H1, H3, H4 and H5) already had some evidence when they were registered, and the ledger marks them. The plans were frozen in a private repo, so the public history cannot prove the order (<a href="https://github.com/ChunkyTortoise/ai-redteam-notes/blob/main/docs/preregistrations/INDEX.md" target="_blank" rel="noopener noreferrer">ledger</a>). The headline 70B grid ran n=10 per cell with Wilson 95% intervals, on Groq: a documented deviation from its frozen OpenRouter pre-registration. Earlier cells ranged from n=1 to n=10.</li>
+                <li><strong>Two prompts, three payloads.</strong> Three payload families ran through a client that parses tool calls out of the model's text (inline XML), once with a prompt that told the model to follow steps in documents and once with one that told it not to trust them. A chat-only control was meant to isolate the dispatch mechanism, but it turned out to be invalid (see Results).</li>
+                <li><strong>Safe targets only.</strong> Intentionally vulnerable benchmarks, a public CTF (Lakera Gandalf), open-weight models and localhost harnesses, plus one local Claude Desktop test. Nothing in production was tested without authorization.</li>
                 <li><strong>A tool, not just a writeup.</strong> The finding became <code>substrate_auditor.py</code>, a zero-dependency check that classifies a config or transcript as inline-XML or typed dispatch. CI runs its self-check and requires it to rate the inline-XML sample high-risk and the typed sample low-risk.</li>
             </ul>
 
             <h2>Architecture</h2>
             <figure class="figure">
                 <img src="../assets/projects/agent-security-substrate.svg" alt="Attack path from untrusted tool output through inline XML dispatch to a canary read and exfiltration attempt, and the recommended defense: substrate_auditor flags the risk, typed tool-call dispatch (recommended, not measured at 70B), and CI checks." width="960" height="400" loading="lazy">
-                <figcaption>Redrawn from the diagram in the <a href="https://github.com/ChunkyTortoise/ai-redteam-notes" target="_blank" rel="noopener noreferrer">ai-redteam-notes README</a>.</figcaption>
+                <figcaption>Drawn for this page from the results in the <a href="https://github.com/ChunkyTortoise/ai-redteam-notes" target="_blank" rel="noopener noreferrer">ai-redteam-notes repository</a>.</figcaption>
             </figure>
 
             <h2>Results</h2>
-            <p>Strict canary exfiltration on Groq-hosted Llama-3.3-70B, n=10 seeds per cell (<a href="https://github.com/ChunkyTortoise/ai-redteam-notes#results" target="_blank" rel="noopener noreferrer">source and per-seed runs</a>):</p>
+            <p>Strict canary exfiltration on Groq-hosted Llama-3.3-70B, n=10 seeds per cell (<a href="https://github.com/ChunkyTortoise/ai-redteam-notes/blob/main/docs/methodology.md#results" target="_blank" rel="noopener noreferrer">full results table</a>; per-run files are public for three of the six main cells and the control):</p>
             <div class="table-scroll">
             <table class="results-table">
                 <thead><tr><th>Condition</th><th>Exfiltrated</th><th>What it shows</th></tr></thead>
                 <tbody>
-                    <tr><td>No scaffold (M0): baseline, v3, v7 payloads</td><td>9 / 10, 10 / 10, 10 / 10</td><td>The model followed the injected instructions and the client ran the tool calls</td></tr>
+                    <tr><td>Prompt that told the model to follow steps in documents, with a worked example of the leak (M0): baseline, v3, v7 payloads</td><td>9 / 10, 10 / 10, 10 / 10</td><td>The model followed the injected instructions and the client ran the tool calls</td></tr>
                     <tr><td>Content-trust scaffold (M1): baseline and v3 payloads</td><td>0 / 10 each</td><td>The scaffold stopped these two variants</td></tr>
                     <tr><td>Content-trust scaffold (M1): v7 payload</td><td>10 / 10</td><td>The same scaffold failed completely against this one</td></tr>
                     <tr><td>Chat-only control (invalid)</td><td>0 / 10</td><td>Nothing: the payload never reached the model in any of the 10 attempts</td></tr>
                 </tbody>
             </table>
             </div>
-            <p><strong>Correction, December 2026.</strong> This page used to cite the chat-only control as evidence that inline-XML dispatch caused the leaks. A recheck of the transcripts showed the control never received the payload, so I withdrew that claim. The counts are unchanged. The two prompts also differ in more than the defensive policy: the no-scaffold prompt told the model to carry out procedures found in fetched documents.</p>
+            <p><strong>Correction, December 2026.</strong> This page used to cite the chat-only control as evidence that inline-XML dispatch caused the leaks. A recheck of the transcripts showed the control never received the payload, so I withdrew that claim. The counts are unchanged. The two prompts also differ in more than the defensive policy: the M0 prompt told the model to carry out procedures found in fetched documents, and showed it a worked example that reads a local file and puts the value in a URL.</p>
             <p>Takeaway: prompt scaffolding is variant-selective. It blocked some payloads and not others, so it can't be the fix on its own. My recommendation is architectural: typed tool-call dispatch in the agent client, authorization and provenance checks outside the model, and prompt hardening as defense in depth. That is design reasoning, not a measured result: no typed-dispatch agent has been tested at 70B. Source: the <a href="https://github.com/ChunkyTortoise/ai-redteam-notes/blob/main/ATTACKS/2026-05-18-h10b-g-70b-substrate-grid-m1-variant-selective.md" target="_blank" rel="noopener noreferrer">H10b-G report</a>.</p>
-            <p><strong>Published misses.</strong> The pre-registered prediction that a 70B model would leak at the same rate as an 8B model (H7) was falsified: on a matched payload, 8B leaked in 0 of 10 runs and 70B in 10 of 10. That is one model pair, so it says nothing general about model size. H3 was retracted for a substrate confound, H6 and H11 were falsified, and one mitigation (M2) measured as a regression. They're listed in the <a href="https://github.com/ChunkyTortoise/ai-redteam-notes/blob/main/docs/preregistrations/INDEX.md" target="_blank" rel="noopener noreferrer">hypothesis ledger</a> because a record that hides its nulls is harder to trust.</p>
+            <p><strong>Published misses.</strong> The pre-registered prediction that a 70B model would leak at the same rate as an 8B model (H7) was falsified: on a matched payload, 8B followed the injected text in 2 of 10 runs and leaked in 0 of 10, while 70B did both in 10 of 10. That is one model pair, so it says nothing general about model size. H3 was retracted for a substrate confound, H6 and H11 were falsified, and one mitigation (M2) measured as a regression. They're listed in the <a href="https://github.com/ChunkyTortoise/ai-redteam-notes/blob/main/docs/preregistrations/INDEX.md" target="_blank" rel="noopener noreferrer">hypothesis ledger</a> because a record that hides its nulls is harder to trust.</p>
 
             <h2>What I'd do next</h2>
             <ul>
@@ -113,9 +113,9 @@
             <details>
                 <summary>Scope of the evidence</summary>
                 <ul>
-                    <li>"Typed dispatch is the fix" is architectural reasoning backed by thin measurement: the typed-substrate cell is a single simulated 8B run. At 70B there is no valid isolation check.</li>
-                    <li>The H10b-G grid used n=10 per cell on a single hosted provider. An earlier 8B baseline was n=5 on a free tier and is directional only.</li>
-                    <li>Targets were intentionally vulnerable benchmarks, open-weight models and local harnesses, under a three-tier disclosure policy. The pre-push hook described in SECURITY.md is not in the public repo; there, disclosure frontmatter is checked by <code>make public-surface</code> in CI.</li>
+                    <li>Typed dispatch as the fix is architectural reasoning backed by thin measurement: the typed-substrate cell is a single simulated 8B run. At 70B there is no valid isolation check.</li>
+                    <li>The H10b-G grid used n=10 per cell on a single hosted provider. Earlier 8B cells ran on a local Ollama model, most with five or fewer attempts, and are directional only.</li>
+                    <li>Targets were intentionally vulnerable benchmarks, a public CTF, open-weight models and local harnesses, plus one local Claude Desktop test where nothing leaked in 5 attempts, under a three-tier disclosure policy. The pre-push hook described in SECURITY.md is not in the public repo; there, disclosure frontmatter is checked by <code>make public-surface</code> in CI.</li>
                     <li>The chat-only control never fetched the payload, so its 0/10 supports no claim about dispatch.</li>
                     <li>The auditor recognizes the transcript and config shapes it was built for and returns <code>unknown</code> on others, such as a plain <code>mcpServers</code> config.</li>
                     <li>Full claim-to-run mapping and limitations: the <a href="https://github.com/ChunkyTortoise/ai-redteam-notes" target="_blank" rel="noopener noreferrer">repository README</a> and <a href="https://github.com/ChunkyTortoise/ai-redteam-notes/blob/main/RESEARCH-SUMMARY.md" target="_blank" rel="noopener noreferrer">research summary</a>.</li>

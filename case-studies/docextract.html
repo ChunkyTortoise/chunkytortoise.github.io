@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DocExtract case study | Cayman Roden</title>
-    <meta name="description" content="DocExtract reads invoices, receipts and bank statements and returns the details as clean, checked data. See a before-and-after sample and how it was tested.">
+    <meta name="description" content="DocExtract reads invoices, receipts and bank statements and returns the details as structured fields. See a before-and-after sample, how it was tested, and its limits.">
     <link rel="canonical" href="https://chunkytortoise.github.io/case-studies/docextract.html">
     <meta property="og:title" content="DocExtract case study | Cayman Roden">
-    <meta property="og:description" content="DocExtract reads invoices, receipts and bank statements and returns the details as clean, checked data. See a before-and-after sample and how it was tested.">
+    <meta property="og:description" content="DocExtract reads invoices, receipts and bank statements and returns the details as structured fields. See a before-and-after sample, how it was tested, and its limits.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chunkytortoise.github.io/case-studies/docextract.html">
     <meta property="og:image" content="https://chunkytortoise.github.io/assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Cayman Roden, AI Engineer: production LLM systems with evals and guardrails.">
+    <meta property="og:image:alt" content="Cayman Roden, AI Engineer. I build LLM applications in Python, and the tests that catch them when they get worse.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="DocExtract case study | Cayman Roden">
-    <meta name="twitter:description" content="DocExtract reads invoices, receipts and bank statements and returns the details as clean, checked data. See a before-and-after sample and how it was tested.">
+    <meta name="twitter:description" content="DocExtract reads invoices, receipts and bank statements and returns the details as structured fields. See a before-and-after sample, how it was tested, and its limits.">
     <meta name="twitter:image" content="https://chunkytortoise.github.io/assets/og-image.png">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="stylesheet" href="../tw.css">
@@ -64,8 +64,8 @@
 
     <main id="main" class="site-wrap-narrow py-14 md:py-20">
         <p class="crumb mb-3"><a href="../projects.html" class="hover:underline">Work</a> / DocExtract</p>
-        <h1 class="section-title mb-5">DocExtract reads your invoices, receipts and bank statements and hands back clean data</h1>
-        <p class="lede mb-6">Give it a PDF or a scan. It finds the details you would otherwise type by hand, such as who sent it, what is owed and when it is due, checks them, and saves them so you can search them later.</p>
+        <h1 class="section-title mb-5">DocExtract reads your invoices, receipts and bank statements and returns the details as fields</h1>
+        <p class="lede mb-6">Give it a PDF or a scan. It finds the details you would otherwise type by hand, such as who sent it, what is owed and when it is due, checks them, and saves them so you can find the document again by searching its text.</p>
         <p class="mb-6"><span class="chip chip-clay">Paid engagement for a confidential client</span></p>
         <p class="mb-4"><a href="mailto:caymanroden@gmail.com?subject=Document%20extraction" class="btn-primary">Email me about your documents</a></p>
         <div class="cs-prose">
@@ -103,14 +103,14 @@
                         </dl>
                     </div>
                 </div>
-                <figcaption>Yellow is the text each detail came from. Made-up sample data, not a real company or customer. This is an illustration, not a live run.</figcaption>
+                <figcaption>Yellow marks the text behind each detail except the line-item count. Made-up sample data, not a real company or customer. This is an illustration, not a live run.</figcaption>
             </figure>
 
             <h2>How accurate is it?</h2>
             <p>I do not have a measured accuracy figure to give you. The project has a regression test for the scorer, on 28 fixture files. It shows that the scoring code still works, not how well a model reads documents. The first step would be a test on a few of yours.</p>
 
             <h2 class="cs-divider">Technical details</h2>
-            <p>For engineers and hiring teams: how it is built, how it is tested, and what the numbers do and do not cover.</p>
+            <p>For engineers: how it is built, how it is tested, and what the numbers do and do not cover.</p>
             <div class="link-row mt-4"><a href="https://github.com/ChunkyTortoise/docextract" class="btn-secondary" target="_blank" rel="noopener noreferrer">Code</a><code class="cmd">python3 scripts/eval_offline_replay.py --floor 0.85</code></div>
 
             <h3>Problem</h3>
@@ -118,12 +118,12 @@
 
             <h3>Approach</h3>
             <ul>
-                <li><strong>Two-pass extraction.</strong> Pass 1 extracts fields with a confidence score. A correction pass runs only when confidence falls below a per-document-type threshold (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0003-two-pass-extraction.md" target="_blank" rel="noopener noreferrer">ADR-0003</a>).</li>
-                <li><strong>Cost-aware routing.</strong> Haiku classifies, Sonnet extracts, prompt caching covers system prompts, and a circuit breaker falls back to Haiku.</li>
-                <li><strong>Validated output.</strong> Pydantic v2 schemas reject malformed extractions before they're stored.</li>
-                <li><strong>Search over what was extracted.</strong> Embeddings go to Postgres with pgvector, and questions run through an agentic RAG loop over vector, BM25 and hybrid tools.</li>
-                <li><strong>Injection defense on both paths.</strong> Fencing, scanning and output sanitization on text and vision extraction (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0020-indirect-prompt-injection-defense.md" target="_blank" rel="noopener noreferrer">ADR-0020</a>).</li>
-                <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor scores 28 fixture files against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the files are frozen, this catches scorer, schema and fixture regressions; it does not measure prompt or model changes. A separate live-model eval job exists for those, but it needs a paid API key and has not passed in CI yet.</li>
+                <li><strong>Two-pass extraction.</strong> Pass 1 extracts fields with a confidence score. The model reports that score about its own answer, and it is not calibrated. A correction pass runs only when the score falls below a per-document-type threshold. How often it runs, and how much it helps, is not measured (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0003-two-pass-extraction.md" target="_blank" rel="noopener noreferrer">ADR-0003</a>).</li>
+                <li><strong>Cost-aware routing.</strong> Haiku classifies, Sonnet extracts, and prompt caching covers system prompts. On temporary API errors classification falls back to Sonnet and the correction pass falls back to Haiku. An API error in the first extraction pass fails the job. After repeated correction errors on Sonnet, a circuit breaker also sends first passes to Haiku until Sonnet can be tried again.</li>
+                <li><strong>Validated output.</strong> For document types with a schema, the model is asked again when an answer fails Pydantic v2 validation. If the final output still fails, the record is stored and marked for a person to review. A record that fits the schema also goes to review when confidence is low, an invoice or purchase order total is above 10,000, dates conflict or no identifying number was found.</li>
+                <li><strong>Search over the start of each document's text.</strong> The first 2,000 characters are embedded into Postgres with pgvector, keyword search covers the first 5,000, and questions run through an agentic RAG loop over vector, BM25 and hybrid tools.</li>
+                <li><strong>Injection defense.</strong> Document text is fenced and scanned before extraction, and known exfiltration keys are stripped from the output. A scan hit is logged and does not block the job. Vision extraction is off by default; it strips the same kind of keys, but the image itself cannot be fenced (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0020-indirect-prompt-injection-defense.md" target="_blank" rel="noopener noreferrer">ADR-0020</a>).</li>
+                <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor scores 28 fixture files against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the files are frozen, this catches scorer and fixture regressions, and a separate test checks the same files against the schemas. Neither measures prompt or model changes. A separate live-model eval job exists for those, but it needs a paid API key and has not passed in CI yet.</li>
             </ul>
 
             <h3>Architecture</h3>
@@ -157,11 +157,12 @@
             <details>
                 <summary>What the numbers cover</summary>
                 <ul>
-                    <li>The replay is a regression test for the scorer, on 28 fixture files whose origin is unconfirmed. It is not a live-model grade and not F1. It gives partial credit: strings by normalized Levenshtein similarity, numbers within ±1%, and half credit for a value where null was expected. The 200-case authoring corpus is a separate population from the 28 scored fixtures.</li>
+                    <li>The replay is a regression test for the scorer, on 28 fixture files whose origin is unconfirmed. It is not a live-model grade and not F1. It gives partial credit: strings by normalized Levenshtein similarity and numbers within ±1%. A value where null was expected earns nothing. All 28 scored fixtures are also cases in the 200-case authoring corpus. The other 172 are not scored.</li>
                     <li>The fixture files are frozen, so a prompt or model change does not move the replay score. The live-model eval job is meant to measure those changes. It needs a paid API key and has not passed in CI yet.</li>
                     <li>Retrieval quality (recall, support, abstention) is not measured yet.</li>
+                    <li>Only the first 8,000 characters of a document are sent for extraction. No fields are taken from the text after that, though tables found in a PDF are still saved, and the record does not say it was cut.</li>
                     <li>Branch protection on <code>main</code> requires the CI <code>test</code> check (since 2026-10-03), and that check includes the replay with its score floor. The separate <code>eval-gate</code> workflow runs on eval-relevant pull requests, on pushes to <code>main</code> and daily, and is not a required check.</li>
-                    <li>Cost and latency figures in the repo are modeled until a metered run is committed.</li>
+                    <li>Cost and latency figures for the current pipeline are modeled until a metered run is committed.</li>
                     <li>DocExtract was built under a paid client engagement; an authorized walkthrough is available on request.</li>
                     <li>Full detail: the <a href="https://github.com/ChunkyTortoise/docextract#methodology--limits" target="_blank" rel="noopener noreferrer">Methodology &amp; limits</a> section of the README.</li>
                 </ul>
