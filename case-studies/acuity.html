@@ -82,7 +82,7 @@
 
             <h2>Architecture</h2>
             <figure class="figure">
-                <img src="../assets/projects/acuity-flow.svg" alt="Inbound SMS lead to GoHighLevel, a FastAPI service with Redis applying broker rules, CRM update, and a bilingual human handoff path with monitoring." width="960" height="370" loading="lazy">
+                <img src="../assets/projects/acuity-flow.svg" alt="Inbound SMS lead to GoHighLevel, a FastAPI service with Redis applying broker rules, CRM update, and a human handoff path, bilingual for Spanish messages." width="960" height="370" loading="lazy">
                 <figcaption>Delivery-scope view of lead intake and handoff. FastAPI and Redis, with GoHighLevel as the system of record.</figcaption>
             </figure>
 
@@ -98,11 +98,10 @@
                 </tbody>
             </table>
             </div>
-            <p>One example of the review work: an overdue-handoff monitoring query checked <code>bot_type</code> for a handoff value that was actually stored in <code>mode</code>, so it could miss the records it was meant to catch. The fix moved the filter to <code>mode</code>, and a regression test captures the SQL and checks that predicate.</p>
 
             <h2>What I'd do next</h2>
             <ul>
-                <li>Measure a human-response SLA for handoffs instead of keeping it as a documented target.</li>
+                <li>Test the overdue-handoff alert end to end, and measure a human-response SLA instead of keeping it as a documented target.</li>
                 <li>Validate automated Spanish qualification separately before expanding beyond detection and handoff.</li>
                 <li>Add per-stage dashboards for CRM write failures and handoff latency.</li>
             </ul>
@@ -113,7 +112,7 @@
                 <ul>
                     <li>Acuity needed inbound SMS qualification inside its existing CRM, with broker-defined qualification rules and a human handoff for Spanish-language messages. The first delivery slice focused on lead intake and CRM updates, keeping GoHighLevel as the system of record.</li>
                     <li>Cayman set requirements and directed AI-assisted implementation. The supported language scope was Spanish detection and bilingual human handoff. Expanding automated Spanish qualification would require separate validation.</li>
-                    <li>The monitoring correction above is evidence of a corrected query and a targeted regression check; it does not establish a measured human-response SLA. The response-time target was documented as a target, not a measured result.</li>
+                    <li>The response-time target for handoffs was documented as a target, not a measured result.</li>
                     <li>The delivery included a runbook, evaluation fixtures and a historical handoff test suite. A written scope note (not linked here) describes the intake slice, exclusions, acceptance criteria and the instruction to pause expansion if CRM writes or Spanish handoffs failed.</li>
                     <li>Earlier versions of this page described a January to March production run and a client-reported count of 500+ leads. The delivery records do not show how many leads this system handled, so both claims were removed. The 1,700+ tests and the review of 226 existing GoHighLevel workflows at handoff are historical figures from a non-public source (archive-verified), not independently reproduced in a public repository.</li>
                     <li>The scope note is narrative scope evidence, not a current runtime test. The client repository is private; implementation details and regression provenance are available only within an approved walkthrough scope.</li>
