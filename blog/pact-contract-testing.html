@@ -123,7 +123,7 @@
 
                 <h2>A Worked Example: GET /contacts/{id}</h2>
 
-                <p>Here is the full contract test for fetching a contact from the GHL API. The client code under test wraps every response in an envelope: <code>{"success": True, "data": &lt;ghl_json&gt;, "status_code": N}</code>. This is an implementation detail of the client, not the API - understanding the distinction is important for writing correct assertions.</p>
+                <p>Here is the full contract test for fetching a contact from the GHL API. The client code under test wraps every successful response in an envelope: <code>{"success": True, "data": &lt;ghl_json&gt;, "status_code": N}</code>. This is an implementation detail of the client, not the API - understanding the distinction is important for writing correct assertions.</p>
 
                 <div class="blog-code my-4">
                     <p>
@@ -164,7 +164,7 @@
 
                 <h2>An Interesting Edge Case: Testing Error Envelopes</h2>
 
-                <p>When the GHL API returns a 404, many Python clients call <code>raise_for_status()</code> and let the exception propagate. The example client here does not: it catches non-retryable <code>HTTPStatusError</code> and converts it into an error envelope: <code>{"success": False, "error": ..., "status_code": 404}</code>. This is a deliberate design choice that makes the calling code simpler: every success or non-retryable error comes back as an envelope with a <code>success</code> flag, and you check <code>result["success"]</code> rather than catching an exception for each 4xx.</p>
+                <p>When the GHL API returns a 404, many Python clients call <code>raise_for_status()</code> and let the exception propagate. The example client here does not: it catches non-retryable <code>HTTPStatusError</code> and converts it into an error envelope: <code>{"success": False, "error": ..., "status_code": 404}</code>. This is a deliberate design choice that makes the calling code simpler: every success or non-retryable error comes back as an envelope with a <code>success</code> flag, and you check <code>result["success"]</code> rather than catching an exception for each non-retryable 4xx.</p>
 
                 <p>Contract testing this behavior requires you to contract the provider-side 404 response <em>and</em> assert the client-side envelope transformation separately:</p>
 
@@ -191,7 +191,7 @@
                     </p>
                 </div>
 
-                <p>Notice that we do not write <code>with pytest.raises(HTTPStatusError)</code>. If the client's error-handling contract is "never raise on 4xx, always return an envelope," then testing for a raised exception would be testing the wrong behavior. The contract test forces you to be explicit about whether errors surface as exceptions or as data. That clarity is valuable beyond the test itself - it documents the integration contract for every future engineer who touches this code.</p>
+                <p>Notice that we do not write <code>with pytest.raises(HTTPStatusError)</code>. If the client's error-handling contract is "never raise on a non-retryable 4xx, always return an envelope," then testing for a raised exception would be testing the wrong behavior. The contract test forces you to be explicit about whether errors surface as exceptions or as data. That clarity is valuable beyond the test itself - it documents the integration contract for every future engineer who touches this code.</p>
 
                 <p>The same pattern applies to the POST contracts that encode client-side transformations. The <code>send_message</code> contract specifies <code>disclosed_message = input_message + "\n[AI-assisted message]"</code> as the request body, because the client appends a disclosure footer before sending. The <code>create_opportunity</code> contract specifies an <code>expected_request_body</code> that includes <code>"locationId": MOCK_LOCATION</code>, because the client injects the location ID from settings before the request goes out. The contract captures what actually hits the wire, not what the caller passed in.</p>
 
