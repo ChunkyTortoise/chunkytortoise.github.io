@@ -160,9 +160,9 @@
                     <li>The replay is a regression test for the scorer, on 28 fixture files whose origin is unconfirmed. It is not a live-model grade and not F1. It gives partial credit: strings by normalized Levenshtein similarity and numbers within ±1%. A value where null was expected earns nothing. All 28 scored fixtures are also cases in the 200-case authoring corpus. The other 172 are not scored.</li>
                     <li>The fixture files are frozen, so a prompt or model change does not move the replay score. The live-model eval job is meant to measure those changes. It needs a paid API key and has not passed in CI yet.</li>
                     <li>Retrieval quality (recall, support, abstention) is not measured yet.</li>
-                    <li>Only the first 8,000 characters of a document are sent for extraction. Text after that is not read, and the record does not say so.</li>
+                    <li>Only the first 8,000 characters of a document are sent for extraction. No fields are taken from the text after that, though tables found in a PDF are still saved, and the record does not say it was cut.</li>
                     <li>Branch protection on <code>main</code> requires the CI <code>test</code> check (since 2026-10-03), and that check includes the replay with its score floor. The separate <code>eval-gate</code> workflow runs on eval-relevant pull requests, on pushes to <code>main</code> and daily, and is not a required check.</li>
-                    <li>Cost and latency figures in the repo are modeled until a metered run is committed.</li>
+                    <li>Cost and latency figures for the current pipeline are modeled until a metered run is committed.</li>
                     <li>DocExtract was built under a paid client engagement; an authorized walkthrough is available on request.</li>
                     <li>Full detail: the <a href="https://github.com/ChunkyTortoise/docextract#methodology--limits" target="_blank" rel="noopener noreferrer">Methodology &amp; limits</a> section of the README.</li>
                 </ul>
