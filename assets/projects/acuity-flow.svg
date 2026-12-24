@@ -30,11 +30,7 @@
 <text x="168.0" y="241" font-size="14.5" fill="#17203a" text-anchor="middle">or bot should stop</text>
 <line x1="304.0" y1="226" x2="340.0" y2="226" stroke="#1b7a4b" stroke-width="2" marker-end="url(#mteal)"/>
 <rect x="344.0" y="194" width="272.0" height="64" rx="8" fill="#f1f4f6" stroke="#1b7a4b" stroke-width="1.5"/>
-<text x="480.0" y="221" font-size="14.5" fill="#17203a" text-anchor="middle">Bilingual human</text>
-<text x="480.0" y="241" font-size="14.5" fill="#17203a" text-anchor="middle">handoff</text>
-<line x1="616.0" y1="226" x2="652.0" y2="226" stroke="#1b7a4b" stroke-width="2" marker-end="url(#mteal)"/>
-<rect x="656.0" y="194" width="272.0" height="64" rx="8" fill="#f1f4f6" stroke="#1b7a4b" stroke-width="1.5"/>
-<text x="792.0" y="221" font-size="14.5" fill="#17203a" text-anchor="middle">Monitoring</text>
-<text x="792.0" y="241" font-size="14.5" fill="#17203a" text-anchor="middle">overdue-handoff check</text>
+<text x="480.0" y="221" font-size="14.5" fill="#17203a" text-anchor="middle">Human handoff</text>
+<text x="480.0" y="241" font-size="14.5" fill="#17203a" text-anchor="middle">bilingual if Spanish</text>
 <text x="32" y="328" font-size="13" fill="#535e73">Delivery-scope view of lead intake and handoff. Private implementation details are shared only in an approved walkthrough.</text>
 <text x="32" y="350" font-size="11.5" fill="#8893a3">Source: client-reported and non-public delivery records</text></svg>
