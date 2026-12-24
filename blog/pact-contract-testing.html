@@ -94,7 +94,7 @@
 
                 <h2>The pact-python v3 API</h2>
 
-                <p>The v3 API introduced a fluent builder pattern that is more explicit than the v2 decorator-based style. The core flow is four steps: create a <code>Pact</code> instance, define the interaction with the builder chain, run your real code against the mock server with <code>pact.serve()</code>, then write the interaction to disk with <code>pact.write_file()</code>.</p>
+                <p>The v3 API keeps the fluent builder style of v2 but splits the response into separate steps and runs the mock server through <code>pact.serve()</code>. The core flow is four steps: create a <code>Pact</code> instance, define the interaction with the builder chain, run your real code against the mock server with <code>pact.serve()</code>, then write the interaction to disk with <code>pact.write_file()</code>.</p>
 
                 <div class="blog-code my-4">
                     <p>
@@ -121,7 +121,7 @@
 
                 <p>The <code>with_body()</code> method on the response side specifies exact match by default. Pact v3 also supports matchers (regex, type, like) if you need to handle dynamic values, but exact match is appropriate for the fields your code actually reads.</p>
 
-                <h2>A Real Example: GET /contacts/{id}</h2>
+                <h2>A Worked Example: GET /contacts/{id}</h2>
 
                 <p>Here is the full contract test for fetching a contact from the GHL API. The client code under test wraps every response in an envelope: <code>{"success": True, "data": &lt;ghl_json&gt;, "status_code": N}</code>. This is an implementation detail of the client, not the API - understanding the distinction is important for writing correct assertions.</p>
 
@@ -164,7 +164,7 @@
 
                 <h2>An Interesting Edge Case: Testing Error Envelopes</h2>
 
-                <p>When the GHL API returns a 404, most HTTP clients raise an exception. The GHL client in this codebase does not - it catches non-retryable <code>HTTPStatusError</code> and converts it into an error envelope: <code>{"success": False, "error": ..., "status_code": 404}</code>. This is a deliberate design choice that makes the calling code simpler: every response has the same shape, and you check <code>result["success"]</code> rather than catching exceptions everywhere.</p>
+                <p>When the GHL API returns a 404, most HTTP clients raise an exception. The example client here does not - it catches non-retryable <code>HTTPStatusError</code> and converts it into an error envelope: <code>{"success": False, "error": ..., "status_code": 404}</code>. This is a deliberate design choice that makes the calling code simpler: every response has the same shape, and you check <code>result["success"]</code> rather than catching exceptions everywhere.</p>
 
                 <p>Contract testing this behavior requires you to contract the provider-side 404 response <em>and</em> assert the client-side envelope transformation separately:</p>
 
@@ -221,7 +221,7 @@
                         &nbsp;&nbsp;&nbsp;&nbsp;return Pact("realty-bots", "ghl-api-v2")<br><br>
                         # Each test function receives a fresh pact, defines one interaction,<br>
                         # and calls pact.write_file(PACTS_DIR) at the end.<br>
-                        # After 5 tests, the file contains all 5 interactions.
+                        # After all tests run, the file contains every interaction.
                     </p>
                 </div>
 

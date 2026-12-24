@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-<title id="t">DocExtract request path and CI eval path</title><desc id="d">Request path: upload to FastAPI, queue on Redis and ARQ, then a worker classifies, runs two-pass extraction with an injection guard, validates, embeds, and stores in Postgres with pgvector. Questions run through an agentic RAG loop over vector, BM25 and hybrid tools. CI path: an offline replay of 28 committed fixtures is checked against a score floor.</desc>
+<title id="t">DocExtract request path and CI eval path</title><desc id="d">Request path: upload to FastAPI, queue on Redis and ARQ, then a worker classifies, extracts with an injection guard (the correction pass does not run at present), validates, embeds, and stores in Postgres with pgvector. Questions run through an agentic RAG loop over vector, BM25 and hybrid tools. CI path: an offline replay of 28 committed fixtures is checked against a score floor.</desc>
 <rect width="960" height="500" rx="12" fill="#ffffff"/><defs>
 <marker id="mclay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f45d8"/></marker>
 <marker id="mteal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b7a4b"/></marker>
@@ -23,7 +23,7 @@
 <text x="667.2" y="111" font-size="14.5" fill="#17203a" text-anchor="middle">Haiku, Sonnet fallback</text>
 <line x1="740.8" y1="96" x2="776.8" y2="96" stroke="#2f45d8" stroke-width="2" marker-end="url(#mclay)"/>
 <rect x="780.8" y="64" width="147.2" height="64" rx="8" fill="#f1f4f6" stroke="#2f45d8" stroke-width="1.5"/>
-<text x="854.4" y="91" font-size="14.5" fill="#17203a" text-anchor="middle">Two-pass extract</text>
+<text x="854.4" y="91" font-size="14.5" fill="#17203a" text-anchor="middle">Extract</text>
 <text x="854.4" y="111" font-size="14.5" fill="#17203a" text-anchor="middle">+ injection guard</text>
 <text x="32" y="174" font-size="13" letter-spacing="1.8" fill="#2f45d8">STORAGE AND SEARCH</text>
 <rect x="32.0" y="194" width="194.0" height="64" rx="8" fill="#f1f4f6" stroke="#2f45d8" stroke-width="1.5"/>

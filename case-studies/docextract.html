@@ -110,7 +110,7 @@
             <p>I do not have a measured accuracy figure to give you. The project has a regression test for the scorer, on 28 fixture files. It shows that the scoring code still works, not how well a model reads documents. The first step would be a test on a few of yours.</p>
 
             <h2 class="cs-divider">Technical details</h2>
-            <p>For engineers and hiring teams: how it is built, how it is tested, and what the numbers do and do not cover.</p>
+            <p>For engineers: how it is built, how it is tested, and what the numbers do and do not cover.</p>
             <div class="link-row mt-4"><a href="https://github.com/ChunkyTortoise/docextract" class="btn-secondary" target="_blank" rel="noopener noreferrer">Code</a><code class="cmd">python3 scripts/eval_offline_replay.py --floor 0.85</code></div>
 
             <h3>Problem</h3>
@@ -123,12 +123,12 @@
                 <li><strong>Validated output.</strong> For document types with a schema, the model is asked again when an answer fails Pydantic v2 validation. If no answer passes, the job fails and no record is stored. A stored record goes to a person for review when confidence is low, an invoice or purchase order total is above 10,000, dates conflict or no identifying number was found.</li>
                 <li><strong>Search over what was extracted.</strong> Embeddings go to Postgres with pgvector, and questions run through an agentic RAG loop over vector, BM25 and hybrid tools.</li>
                 <li><strong>Injection defense on both paths.</strong> Fencing, scanning and output sanitization on text and vision extraction (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0020-indirect-prompt-injection-defense.md" target="_blank" rel="noopener noreferrer">ADR-0020</a>).</li>
-                <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor scores 28 fixture files against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the files are frozen, this catches scorer, schema and fixture regressions; it does not measure prompt or model changes. A separate live-model eval job exists for those, but it needs a paid API key and has not passed in CI yet.</li>
+                <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor scores 28 fixture files against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the files are frozen, this catches scorer and fixture regressions, and a separate test checks the same files against the schemas. Neither measures prompt or model changes. A separate live-model eval job exists for those, but it needs a paid API key and has not passed in CI yet.</li>
             </ul>
 
             <h3>Architecture</h3>
             <figure class="figure">
-                <img src="../assets/projects/docextract-architecture.svg" alt="DocExtract request path from upload through FastAPI, Redis and ARQ, classification, two-pass extraction, validation, embedding and pgvector storage to agentic RAG, plus a CI-only offline replay checked against a score floor." width="960" height="500" loading="lazy">
+                <img src="../assets/projects/docextract-architecture.svg" alt="DocExtract request path from upload through FastAPI, Redis and ARQ, classification, extraction (the correction pass does not run at present), validation, embedding and pgvector storage to agentic RAG, plus a CI-only offline replay checked against a score floor." width="960" height="500" loading="lazy">
                 <figcaption>Simplified from the mermaid diagram in the <a href="https://github.com/ChunkyTortoise/docextract#how-it-works" target="_blank" rel="noopener noreferrer">README</a>.</figcaption>
             </figure>
 

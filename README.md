@@ -17,7 +17,7 @@ Personal portfolio site for Cayman Roden (AI Engineer), built with Tailwind CSS 
 | `blog/` | Long-form writeups |
 | `demos/cmux-interop/` | Runnable Python demo with its own test suite and CI workflow |
 | `resume/` | Linked resume PDF |
-| other top-level pages | Retired routes, stubbed with noindex redirects to the homepage |
+| most other top-level pages | Retired routes, stubbed with noindex redirects to the homepage |
 
 ## Local development
 
