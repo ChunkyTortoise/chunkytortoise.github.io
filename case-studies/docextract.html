@@ -68,6 +68,7 @@
         <p class="lede mb-6">Give it a PDF or a scan. It finds the details you would otherwise type by hand, such as who sent it, what is owed and when it is due, checks them, and saves them so you can find the document again by searching its text.</p>
         <p class="mb-6"><span class="chip chip-clay">Paid engagement for a confidential client</span></p>
         <p class="mb-4"><a href="mailto:caymanroden@gmail.com?subject=Document%20extraction" class="btn-primary">Email me about your documents</a></p>
+        <p class="mb-4"><a href="https://docextract-demo.streamlit.app" class="btn-ghost" target="_blank" rel="noopener noreferrer">Open the demo</a> <span class="muted">Stored samples, no sign-in. It can take a minute to wake up.</span></p>
         <div class="cs-prose">
             <h2>Before and after</h2>
             <figure class="figure">
@@ -107,7 +108,14 @@
             </figure>
 
             <h2>How accurate is it?</h2>
-            <p>I do not have a measured accuracy figure to give you. The project has a regression test for the scorer, on 28 fixture files. It shows that the scoring code still works, not how well a model reads documents. The first step would be a test on a few of yours.</p>
+            <p>I have no accuracy figure for your documents. My own tests used made-up text, so they cannot tell you how it would do on your PDFs and scans.</p>
+            <p>The first step is a test on a few of your documents. You compare each detail with the original and see what it gets right and what it misses.</p>
+
+            <h2>What the demo looks like</h2>
+            <figure class="figure">
+<a href="https://docextract-demo.streamlit.app" target="_blank" rel="noopener noreferrer"><img src="../assets/projects/docextract-demo.webp" alt="The DocExtract demo: a sample invoice with the text behind each value marked in yellow, and beside it the values as a list, including the invoice number, due date and $5,286.50 total." class="shot" width="1400" height="945" loading="lazy"></a>
+<figcaption>The live demo on December 28, 2026. Stored samples of made-up data: nothing is uploaded and no model runs. The percentages are sample values, not accuracy.</figcaption>
+</figure>
 
             <h2 class="cs-divider">Technical details</h2>
             <p>For engineers: how it is built, how it is tested, and what the numbers do and do not cover.</p>
@@ -118,10 +126,10 @@
 
             <h3>Approach</h3>
             <ul>
-                <li><strong>Two-pass extraction.</strong> Pass 1 extracts fields with a confidence score. The model reports that score about its own answer, and it is not calibrated. A correction pass runs only when the score falls below a per-document-type threshold. How often it runs, and how much it helps, is not measured (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0003-two-pass-extraction.md" target="_blank" rel="noopener noreferrer">ADR-0003</a>).</li>
+                <li><strong>Two-pass extraction.</strong> Pass 1 extracts fields with a confidence score. The model reports that score about its own answer, and it is not calibrated. A correction pass runs only when the score falls below a per-document-type threshold. In the recorded run it ran on 4 of 72 cases and changed one field, which made a valid answer invalid. Four cases are too few to say whether it helps (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0003-two-pass-extraction.md" target="_blank" rel="noopener noreferrer">ADR-0003</a>).</li>
                 <li><strong>Cost-aware routing.</strong> Haiku classifies, Sonnet extracts, and prompt caching covers system prompts. On temporary API errors classification falls back to Sonnet and the correction pass falls back to Haiku. An API error in the first extraction pass fails the job. After repeated correction errors on Sonnet, a circuit breaker also sends first passes to Haiku until Sonnet can be tried again.</li>
                 <li><strong>Validated output.</strong> For document types with a schema, the model is asked again when an answer fails Pydantic v2 validation. If the final output still fails, the record is stored and marked for a person to review. A record that fits the schema also goes to review when confidence is low, an invoice or purchase order total is above 10,000, dates conflict or no identifying number was found.</li>
-                <li><strong>Search over the start of each document's text.</strong> The first 2,000 characters are embedded into Postgres with pgvector, keyword search covers the first 5,000, and questions run through an agentic RAG loop over vector, BM25 and hybrid tools.</li>
+                <li><strong>Search.</strong> The text of each document is embedded in pieces into Postgres with pgvector, up to about 360,000 characters. Keyword search covers the first 5,000 characters, and questions run through an agentic RAG loop over vector, BM25 and hybrid tools.</li>
                 <li><strong>Injection defense.</strong> Document text is fenced and scanned before extraction, and known exfiltration keys are stripped from the output. A scan hit is logged and does not block the job. Vision extraction is off by default; it strips the same kind of keys, but the image itself cannot be fenced (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/adr/0020-indirect-prompt-injection-defense.md" target="_blank" rel="noopener noreferrer">ADR-0020</a>).</li>
                 <li><strong>Evals as a CI check.</strong> Every pull request that touches prompts or the extractor scores 28 fixture files against expected fields, and the check fails below a floor or on a drop from baseline. No API key or spend required. Because the files are frozen, this catches scorer and fixture regressions, and a separate test checks the same files against the schemas. Neither measures prompt or model changes. A separate live-model eval job exists for those, but it needs a paid API key and has not passed in CI yet.</li>
             </ul>
@@ -137,6 +145,8 @@
             <table class="results-table">
                 <thead><tr><th>Result</th><th>Value</th><th>Source</th></tr></thead>
                 <tbody>
+                    <tr><td>Claude Sonnet 5.6 on 72 made-up text cases, December 26, 2026</td><td>0.9308 out of 1, a weighted field score with part credit. 20 perfect, 1 failed. Not held out: I changed the prompt after an earlier run on the same cases. No scans or PDFs</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/evidence/recorded-sonnet-5-6-iso-dates/README.md" target="_blank" rel="noopener noreferrer">recorded run</a></td></tr>
+                    <tr><td>Cost and time in that run</td><td>About $0.008 per document at list prices; 3.8 s median, 6.4 s at the 95th percentile</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/evidence/recorded-sonnet-5-6-iso-dates/README.md" target="_blank" rel="noopener noreferrer">recorded run</a></td></tr>
                     <tr><td>Scorer regression test</td><td>Runs on 28 fixture files; not a measurement of a model</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/eval-boundary.md" target="_blank" rel="noopener noreferrer">what the evals cover</a></td></tr>
                     <tr><td>CI floor</td><td>0.85; the check also fails on a drop of more than 0.03 from baseline</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/.github/workflows/eval-gate.yml" target="_blank" rel="noopener noreferrer">eval-gate.yml</a></td></tr>
                     <tr><td>Regression caught</td><td>A demo branch that corrupted eight fixtures failed the check</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/eval-gate-proof.md" target="_blank" rel="noopener noreferrer">eval-gate proof</a></td></tr>
@@ -147,10 +157,9 @@
 
             <h3>What I'd do next</h3>
             <ul>
-                <li>Record model responses with their run log for all 72 lookup cases, so a replay score can say something about a model.</li>
-                <li>Run the held-out live protocol and publish live-model accuracy next to the replay score.</li>
-                <li>Measure retrieval recall, support and abstention on a labeled query set.</li>
-                <li>Replace modeled cost and latency with a metered benchmark run.</li>
+                <li>Replace the fixture files in the CI replay with the recorded model responses.</li>
+                <li>Test on held-out PDFs and scans, and publish that result next to this one.</li>
+                <li>Measure search on real documents. So far it is 60 made-up questions.</li>
             </ul>
 
             <h3>Methodology &amp; limits</h3>
@@ -159,10 +168,10 @@
                 <ul>
                     <li>The replay is a regression test for the scorer, on 28 fixture files whose origin is unconfirmed. It is not a live-model grade and not F1. It gives partial credit: strings by normalized Levenshtein similarity and numbers within ±1%. A value where null was expected earns nothing. All 28 scored fixtures are also cases in the 200-case authoring corpus. The other 172 are not scored.</li>
                     <li>The fixture files are frozen, so a prompt or model change does not move the replay score. The live-model eval job is meant to measure those changes. It needs a paid API key and has not passed in CI yet.</li>
-                    <li>Retrieval quality (recall, support, abstention) is not measured yet.</li>
+                    <li>Search is measured only on 60 made-up questions (<a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/evidence/2026-12-28-search-format/README.md" target="_blank" rel="noopener noreferrer">run</a>). Recall on real documents, support and abstention are not measured.</li>
                     <li>Only the first 8,000 characters of a document are sent for extraction. No fields are taken from the text after that, though tables found in a PDF are still saved, and the record does not say it was cut.</li>
                     <li>Branch protection on <code>main</code> requires the CI <code>test</code> check (since 2026-10-03), and that check includes the replay with its score floor. The separate <code>eval-gate</code> workflow runs on eval-relevant pull requests, on pushes to <code>main</code> and daily, and is not a required check.</li>
-                    <li>Cost and latency figures for the current pipeline are modeled until a metered run is committed.</li>
+                    <li>Cost and time are metered only for the recorded runs on typed text. Other cost and latency figures in the repo are modeled.</li>
                     <li>DocExtract was built under a paid client engagement; an authorized walkthrough is available on request.</li>
                     <li>Full detail: the <a href="https://github.com/ChunkyTortoise/docextract#methodology--limits" target="_blank" rel="noopener noreferrer">Methodology &amp; limits</a> section of the README.</li>
                 </ul>

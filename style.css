@@ -219,24 +219,9 @@ h1, h2, h3, h4 {
 
 .hero-cta {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 0.75rem;
-}
-
-.hero-cta .btn-primary {
-    width: 100%;
-}
-
-@media (min-width: 768px) {
-    .hero-cta {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-    }
-
-    .hero-cta .btn-primary {
-        width: auto;
-    }
 }
 
 .btn-primary,
@@ -986,12 +971,40 @@ mark {
     min-width: 0;
 }
 
+.hero-pad {
+    padding-block: 1.5rem 4rem;
+}
+
+/* Two readers, one screen: the hero speaks to employers, this strip to a business owner. */
+.owner-note {
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgb(var(--edge));
+    max-width: 42rem;
+}
+
+.owner-note .link-row {
+    align-items: center;
+    margin-top: 0.85rem;
+}
+
+.shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: var(--sheet-shadow);
+}
+
 .pillar {
     border-top: 2px solid rgb(var(--text));
     padding-top: 1rem;
 }
 
 @media (min-width: 860px) {
+    .hero-pad {
+        padding-block: 4rem 5rem;
+    }
+
     .hero-split {
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
         gap: 4rem;
