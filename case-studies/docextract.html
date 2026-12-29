@@ -108,8 +108,9 @@
             </figure>
 
             <h2>How accurate is it?</h2>
-            <p>On 72 made-up documents, Claude Sonnet 5.6 scored 0.9308 out of 1 on December 26, 2026. The score compares each field with the right answer and gives part credit for near misses. 20 of the 72 came back perfect, and one failed.</p>
-            <p>The documents were typed text, with no scans or PDFs, and I had changed the instructions to the model after an earlier run on the same 72. So the number does not tell you how it would do on yours. The first step would be a test on a few of your own documents. <a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/evidence/recorded-sonnet-5-6-iso-dates/README.md" target="_blank" rel="noopener noreferrer">Full results and misses</a>.</p>
+            <p>I have no accuracy figure for your documents. My own tests used made-up text, so they cannot tell you how it would do on your PDFs and scans.</p>
+            <p>The first step is a test on a few of your documents. You compare each detail with the original and see what it gets right and what it misses.</p>
+
             <h2>What the demo looks like</h2>
             <figure class="figure">
 <a href="https://docextract-demo.streamlit.app" target="_blank" rel="noopener noreferrer"><img src="../assets/projects/docextract-demo.webp" alt="The DocExtract demo: a sample invoice with the text behind each value marked in yellow, and beside it the values as a list, including the invoice number, due date and $5,286.50 total." class="shot" width="1400" height="945" loading="lazy"></a>
@@ -144,7 +145,7 @@
             <table class="results-table">
                 <thead><tr><th>Result</th><th>Value</th><th>Source</th></tr></thead>
                 <tbody>
-                    <tr><td>Live model, 72 made-up text cases</td><td>0.9308 weighted field score with part credit. 20 perfect, 1 failed. Not held out, no scans or PDFs</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/evidence/recorded-sonnet-5-6-iso-dates/README.md" target="_blank" rel="noopener noreferrer">recorded run</a></td></tr>
+                    <tr><td>Claude Sonnet 5.6 on 72 made-up text cases, December 26, 2026</td><td>0.9308 out of 1, a weighted field score with part credit. 20 perfect, 1 failed. Not held out: I changed the prompt after an earlier run on the same cases. No scans or PDFs</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/evidence/recorded-sonnet-5-6-iso-dates/README.md" target="_blank" rel="noopener noreferrer">recorded run</a></td></tr>
                     <tr><td>Cost and time in that run</td><td>About $0.008 per document at list prices; 3.8 s median, 6.4 s at the 95th percentile</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/evidence/recorded-sonnet-5-6-iso-dates/README.md" target="_blank" rel="noopener noreferrer">recorded run</a></td></tr>
                     <tr><td>Scorer regression test</td><td>Runs on 28 fixture files; not a measurement of a model</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/eval-boundary.md" target="_blank" rel="noopener noreferrer">what the evals cover</a></td></tr>
                     <tr><td>CI floor</td><td>0.85; the check also fails on a drop of more than 0.03 from baseline</td><td><a href="https://github.com/ChunkyTortoise/docextract/blob/main/.github/workflows/eval-gate.yml" target="_blank" rel="noopener noreferrer">eval-gate.yml</a></td></tr>
