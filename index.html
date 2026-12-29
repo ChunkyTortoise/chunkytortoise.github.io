@@ -133,7 +133,7 @@
                     </div>
                     <div class="pillar">
                         <h2 class="card-title mb-2">Agent and MCP security</h2>
-                        <p class="text-sm muted">Prompt-injection research showing a defensive prompt stops some payloads and misses others, which points to fixing tool dispatch instead (a recommendation, not yet measured at 70B). Plus an MCP toolkit with auth and a read-only SQL allowlist, and llm-reviewer-path, where Postgres refuses an agent's change until a separate login approves it.</p>
+                        <p class="text-sm muted">Prompt-injection research on one 70B model: with a defensive prompt, two payloads leaked in 0 of 10 runs each and a third in 10 of 10. I recommend fixing tool dispatch instead, which is not yet measured at 70B. Plus an MCP toolkit with auth and a read-only SQL allowlist, and llm-reviewer-path, where Postgres refuses an agent's change until a separate login approves it.</p>
                     </div>
                 </div>
             </div>
