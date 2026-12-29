@@ -17,6 +17,7 @@ Personal portfolio site for Cayman Roden (AI Engineer), built with Tailwind CSS 
 | `blog/` | Long-form writeups |
 | `demos/cmux-interop/` | Runnable Python demo with its own test suite and CI workflow |
 | `resume/` | Linked resume PDF |
+| `attack-replay/` | Built static copy of the replay site from [mcp-agent-attack-harness](https://github.com/ChunkyTortoise/mcp-agent-attack-harness). Do not edit by hand: run `BASE_PATH=/attack-replay SITE_URL=https://chunkytortoise.github.io/attack-replay pnpm --dir web build` there, then replace this folder with `web/out`. `.nojekyll` keeps GitHub Pages from dropping its `_next/` folder |
 | most other top-level pages | Retired routes, stubbed with noindex redirects to the homepage |
 
 ## Local development
