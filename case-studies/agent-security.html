@@ -67,6 +67,7 @@
         <h1 class="section-title mb-5">A defensive prompt stopped some injection payloads and missed others. I recommend fixing tool dispatch instead.</h1>
         <p class="lede mb-6">Research on indirect prompt injection through agent tool output, with the misses published alongside the hits.</p>
         <div class="link-row mb-4"><a href="https://github.com/ChunkyTortoise/ai-redteam-notes" class="btn-primary" target="_blank" rel="noopener noreferrer">Code</a><code class="cmd">make repro</code></div>
+        <p class="muted mb-4">A second project of mine lets you <a href="../attack-replay/" class="underline">replay recorded attacks on an MCP agent</a>. None of its 240 scored attacks succeeded on two Claude models, so those runs cannot show whether its defense works.</p>
         <div class="cs-prose">
             <h2>Problem</h2>
             <p>Agents read tool output: web pages, files, API responses. If an attacker controls that output, can they make the agent leak data? The common answer is to add a defensive prompt telling the model to distrust tool content. I wanted to know whether that holds up, and whether a bigger model is safer.</p>
