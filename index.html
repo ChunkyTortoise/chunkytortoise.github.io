@@ -88,15 +88,23 @@
 
     <main id="main">
         <section class="border-b border-gray-800">
-            <div class="site-wrap py-16 md:py-24">
+            <div class="site-wrap hero-pad">
                 <div class="hero-split">
 <div>
 <h1 class="display-title mb-6">I build LLM applications in Python, and the tests that catch them when they get worse.</h1>
-                <p class="lede mb-8 max-w-2xl">Python and FastAPI services around LLMs: extraction, retrieval and tool use, with regression tests in CI and agent-security checks. Open to contract or full-time Applied AI Engineer roles, US remote or LA-area hybrid.</p>
+                <p class="lede mb-6 max-w-2xl">Extraction, retrieval and tool use, with regression tests in CI. Open to contract or full-time Applied AI Engineer roles, US remote or LA-area hybrid.</p>
                 <div class="hero-cta">
                     <a href="projects.html" class="btn-primary">See the work</a>
                     <a href="resume/cayman-roden-ai-engineer.pdf" class="btn-secondary" target="_blank" rel="noopener noreferrer">Resume</a>
                     <a href="https://github.com/ChunkyTortoise" class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="mailto:caymanroden@gmail.com" class="btn-secondary">Email me</a>
+                </div>
+                <div class="owner-note">
+                    <p><strong>Run a business?</strong> DocExtract reads invoices, receipts and bank statements, returns the details as fields, and sends doubtful ones to a person.</p>
+                    <div class="link-row">
+                        <a href="case-studies/docextract.html" class="btn-secondary">See it read an invoice</a>
+                        <a href="https://docextract-demo.streamlit.app" class="btn-ghost" target="_blank" rel="noopener noreferrer">Open the demo (stored samples)</a>
+                    </div>
                 </div>
 </div>
 <figure class="evidence hero-sheet">
@@ -133,6 +141,29 @@
 
         <section class="border-b border-gray-800">
             <div class="site-wrap py-16 md:py-20">
+                <article class="surface-accent pt-10 grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <span class="chip chip-clay">Paid client deployment</span>
+                            <span class="chip">Jan to Mar 2026</span>
+                        </div>
+                        <h2 class="section-title mb-4">Acuity Real Estate</h2>
+                        <p class="lede mb-4">SMS lead qualification inside the client's GoHighLevel CRM, with Spanish detection and a bilingual human handoff.</p>
+                        <p class="muted mb-6">FastAPI and Redis, broker-defined qualification rules, and a written rule: pause new bot types if CRM writes or Spanish handoffs fail.</p>
+                        <a href="case-studies/acuity.html" class="btn-primary">Read the case study</a>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <picture>
+                            <source media="(max-width: 640px)" srcset="assets/projects/acuity-flow-narrow.svg" width="360" height="560">
+                            <img src="assets/projects/acuity-flow.svg" alt="Acuity flow: inbound SMS lead to GoHighLevel, FastAPI qualification and CRM update, with a bilingual human handoff path." class="w-full h-auto rounded-lg border border-gray-800" loading="lazy" width="960" height="370">
+                        </picture>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="border-b border-gray-800">
+            <div class="site-wrap py-16 md:py-20">
                 <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
                     <div>
                         <h2 class="section-title">Four repos, each one runnable</h2>
@@ -142,16 +173,8 @@
                 <div>
                     <article class="work-row">
                         <figure class="evidence">
-<div class="sheet">
-<p class="sheet-title">Sample invoice fields</p>
-<table><tbody>
-<tr><td><code>invoice_number</code></td><td>INV-2024-00847</td></tr>
-<tr><td><code>customer_name</code></td><td>TechCorp Enterprises</td></tr>
-<tr><td><code>due_date</code></td><td>2024-12-15</td></tr>
-<tr><td><code>total_amount</code></td><td>$5,286.50</td></tr>
-</tbody></table>
-</div>
-<figcaption>Made-up sample data, not a live extraction.</figcaption>
+<a href="https://docextract-demo.streamlit.app" target="_blank" rel="noopener noreferrer"><img src="assets/projects/docextract-demo.webp" alt="The DocExtract demo: a sample invoice with the text behind each value marked in yellow, and beside it the values as a list, including the invoice number, due date and $5,286.50 total." class="shot" width="1400" height="945" loading="lazy"></a>
+<figcaption>The live demo on December 28, 2026. Stored samples of made-up data: nothing is uploaded and no model runs. The percentages are sample values, not accuracy.</figcaption>
 </figure>
                         <div class="work-body">
                             <h3 class="card-title">DocExtract</h3>
@@ -161,6 +184,7 @@
                             <div class="flex flex-wrap gap-2"><span class="chip">FastAPI</span><span class="chip">Claude</span><span class="chip">pgvector</span><span class="chip">Redis + ARQ</span></div>
                             <div class="link-row">
                                 <a href="case-studies/docextract.html" class="btn-ghost text-sm">Case study</a>
+                                <a href="https://docextract-demo.streamlit.app" class="btn-ghost text-sm" target="_blank" rel="noopener noreferrer">Demo (stored samples)</a>
                                 <a href="https://github.com/ChunkyTortoise/docextract" class="btn-ghost text-sm" target="_blank" rel="noopener noreferrer">Code</a>
                             </div>
                         </div>
@@ -230,26 +254,6 @@
                         </div>
                     </article>
                 </div>
-            </div>
-        </section>
-
-        <section class="border-b border-gray-800">
-            <div class="site-wrap py-16 md:py-20">
-                <article class="surface-accent pt-10 grid lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7">
-                        <div class="flex flex-wrap items-center gap-2 mb-4">
-                            <span class="chip chip-clay">Paid client deployment</span>
-                            <span class="chip">Jan to Mar 2026</span>
-                        </div>
-                        <h2 class="section-title mb-4">Acuity Real Estate</h2>
-                        <p class="lede mb-4">SMS lead qualification inside the client's GoHighLevel CRM, with Spanish detection and a bilingual human handoff.</p>
-                        <p class="muted mb-6">FastAPI and Redis, broker-defined qualification rules, and a kill-check that paused expansion if CRM writes or Spanish handoffs failed.</p>
-                        <a href="case-studies/acuity.html" class="btn-primary">Read the case study</a>
-                    </div>
-                    <div class="hidden lg:block lg:col-span-5">
-                        <img src="assets/projects/acuity-flow.svg" alt="Acuity flow: inbound SMS lead to GoHighLevel, FastAPI qualification and CRM update, with a bilingual human handoff path." class="w-full h-auto rounded-lg border border-gray-800" loading="lazy" width="960" height="370">
-                    </div>
-                </article>
             </div>
         </section>
 

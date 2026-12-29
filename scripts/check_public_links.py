@@ -2,10 +2,11 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
+from http.cookiejar import CookieJar
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPCookieProcessor, Request, build_opener
 import argparse
 import time
 
@@ -62,8 +63,13 @@ def collect_links(root, pages):
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 
 
-def check_url(url, opener=urlopen, attempts=3, sleep=time.sleep):
-    """Return an error string for url, or None. Retries throttling and 5xx responses."""
+def check_url(url, opener=None, attempts=3, sleep=time.sleep):
+    """Return an error string for url, or None. Retries throttling and 5xx responses.
+
+    Each URL starts with an empty cookie jar, like a first visit in a browser. Streamlit
+    redirects forever without one.
+    """
+    opener = opener or build_opener(HTTPCookieProcessor(CookieJar())).open
     for attempt in range(attempts):
         try:
             request = Request(url, headers={"User-Agent": "portfolio-link-check/1.0"})

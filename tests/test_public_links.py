@@ -1,8 +1,10 @@
 """Exercise anonymous link collection and HTTP failure handling."""
 
 import importlib.util
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Thread
 from unittest import TestCase, main
 from urllib.error import HTTPError
 
@@ -71,6 +73,38 @@ class PublicLinksTests(TestCase):
             return Response(request.full_url)
 
         self.assertIsNone(links.check_url("https://example.com", opener))
+
+    def serve(self, needs_cookie):
+        """Start a site that sends a visitor without its cookie back to itself."""
+
+        class Site(BaseHTTPRequestHandler):
+            def do_GET(self):
+                if needs_cookie and self.headers.get("Cookie") == "seen=1":
+                    self.send_response(200)
+                else:
+                    self.send_response(303)
+                    self.send_header("Location", "/")
+                    if needs_cookie:
+                        self.send_header("Set-Cookie", "seen=1")
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+
+        server = HTTPServer(("127.0.0.1", 0), Site)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        Thread(target=server.serve_forever, daemon=True).start()
+        return f"http://127.0.0.1:{server.server_port}/"
+
+    def test_site_that_needs_its_own_cookie_passes(self):
+        self.assertIsNone(links.check_url(self.serve(needs_cookie=True), attempts=1))
+
+    def test_endless_redirect_still_fails(self):
+        self.assertIn(
+            "infinite loop",
+            links.check_url(self.serve(needs_cookie=False), attempts=1),
+        )
 
     def test_login_redirect_fails(self):
         self.assertIn(
