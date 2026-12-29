@@ -43,13 +43,13 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
             <div class="hidden md:flex items-center gap-6">
-                <a href="projects.html" class="nav-link">Work</a>
+                <a href="projects.html" class="nav-link is-active" aria-current="page">Work</a>
                 <a href="about.html" class="nav-link">About</a>
                 <a href="resume/cayman-roden-ai-engineer.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden site-wrap mobile-panel space-y-2 text-sm">
-            <a href="projects.html" class="block py-1 nav-link">Work</a>
+            <a href="projects.html" class="block py-1 nav-link is-active" aria-current="page">Work</a>
             <a href="about.html" class="block py-1 nav-link">About</a>
             <a href="resume/cayman-roden-ai-engineer.pdf" class="block py-1 nav-link" target="_blank" rel="noopener noreferrer">Resume</a>
         </div>
@@ -211,6 +211,13 @@
                     <a href="https://github.com/ChunkyTortoise/graphrag-demo" class="btn-ghost text-sm mt-auto self-start" target="_blank" rel="noopener noreferrer">Code</a>
                 </article>
         </div>
+
+        <h2 id="open-source" class="section-title mt-20 mb-8">Open source</h2>
+        <article class="surface p-6 flex flex-col gap-3">
+            <h3 class="card-title">pydantic-ai</h3>
+            <p class="text-sm muted">One merged pull request, tests only (July 2026). Two tests check that failed tool calls are still recorded as errors in traces.</p>
+            <a href="https://github.com/pydantic/pydantic-ai/pull/5739" class="btn-ghost text-sm self-start" target="_blank" rel="noopener noreferrer">Pull request</a>
+        </article>
     </main>
 
         <section>
