@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     "index.html",
     "about.html",
+    "invoice-check.html",
     "projects.html",
     "blog.html",
     "case-studies/docextract.html",

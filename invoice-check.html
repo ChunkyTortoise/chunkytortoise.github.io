@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice check | Cayman Roden</title>
+    <meta name="description" content="Do your supplier invoices match what you ordered? A made-up example of a check that flags price and quantity differences for a person to review.">
+    <link rel="canonical" href="https://chunkytortoise.github.io/invoice-check.html">
+    <meta property="og:title" content="Invoice check | Cayman Roden">
+    <meta property="og:description" content="Do your supplier invoices match what you ordered? A made-up example of a check that flags price and quantity differences for a person to review.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chunkytortoise.github.io/invoice-check.html">
+    <meta property="og:image" content="https://chunkytortoise.github.io/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cayman Roden, AI Engineer.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Invoice check | Cayman Roden">
+    <meta name="twitter:description" content="Do your supplier invoices match what you ordered? A made-up example of a check that flags price and quantity differences for a person to review.">
+    <meta name="twitter:image" content="https://chunkytortoise.github.io/assets/og-image.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="tw.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QNBBCMHX7Q"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-QNBBCMHX7Q');
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="site-wrap nav-inner">
+            <a href="index.html" class="wordmark">Cayman Roden</a>
+            <button id="menu-toggle" class="nav-toggle md:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="hidden md:flex items-center gap-6">
+                <a href="projects.html" class="nav-link">Work</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="resume/cayman-roden-ai-engineer.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">Resume</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden site-wrap mobile-panel space-y-2 text-sm">
+            <a href="projects.html" class="block py-1 nav-link">Work</a>
+            <a href="about.html" class="block py-1 nav-link">About</a>
+            <a href="resume/cayman-roden-ai-engineer.pdf" class="block py-1 nav-link" target="_blank" rel="noopener noreferrer">Resume</a>
+            <a href="#contact" class="block py-1 nav-link">Contact</a>
+        </div>
+    </nav>
+    <script>
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+        var menu = document.getElementById('mobile-menu');
+        var open = menu.classList.toggle('hidden');
+        this.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    document.getElementById('mobile-menu').addEventListener('click', function(event) {
+        if (!event.target.closest('a')) return;
+        this.classList.add('hidden');
+        document.getElementById('menu-toggle').setAttribute('aria-expanded', 'false');
+    });
+    </script>
+
+    <main id="main" class="site-wrap-narrow py-14 md:py-20">
+        <h1 class="section-title mb-5">Does this invoice match what you ordered?</h1>
+        <div class="cs-prose">
+            <p>This check compares a supplier invoice with your purchase order. It marks price differences, quantity differences and lines that may be missing from either one, before you pay. A person decides what to pay.</p>
+            <p><strong>The example below is made up.</strong> Its result comes from running the real comparison on typed-in data. It does not show a PDF being read.</p>
+        </div>
+
+        <div class="doc-sample mt-8">
+<div class="sheet">
+<p class="sheet-title">Invoice INV-7781</p>
+<p>From Sample Textile Supply</p>
+<table><tbody>
+<tr><td>Cotton twill black 50yd<br><mark>Price differs</mark></td><td>20 at $86.50</td></tr>
+<tr><td>Brass zipper 7in<br><mark>Quantity differs</mark></td><td>550 at $0.42</td></tr>
+<tr><td>Polyester thread cone, white</td><td>60 at $3.15</td></tr>
+<tr><td>Fuel surcharge<br><mark>Not on the order</mark></td><td>1 at $45.00</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>$2,195.00</strong></td></tr>
+</tbody></table>
+</div>
+<div class="sheet">
+<p class="sheet-title">Your purchase order PO-1042</p>
+<p>From Sample Textile Supply</p>
+<table><tbody>
+<tr><td>Cotton twill, black, 50 yd roll<br><mark>Price differs</mark></td><td>20 at $84.00</td></tr>
+<tr><td>Metal zipper 7 in, brass<br><mark>Quantity differs</mark></td><td>500 at $0.42</td></tr>
+<tr><td>Polyester thread cone, white</td><td>60 at $3.15</td></tr>
+<tr><td>Woven labels, roll of 1000<br><mark>Not on the invoice</mark></td><td>4 at $38.00</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>$2,231.00</strong></td></tr>
+</tbody></table>
+</div>
+        </div>
+
+        <div class="cs-prose">
+            <h2>Possibly billed above the order: $116.00</h2>
+            <p>4 of 5 lines need a look.</p>
+            <ul>
+                <li>$50.00 from a higher price: cotton twill billed at $86.50 each, ordered at $84.00.</li>
+                <li>$21.00 from extra quantity: 550 zippers billed, 500 ordered.</li>
+                <li>$45.00 from a charge that is not on the order: the fuel surcharge.</li>
+            </ul>
+            <p class="mt-4">The woven labels were ordered, and this invoice does not bill them.</p>
+
+            <h2>An example it leaves for a person</h2>
+            <p>Another made-up pair: the invoice says "Marble slab, polished, 2 cm" and the order says "Marble slab, polished, 3 cm". The item code is the same, but the sizes are not, so the result is <strong>Check by hand</strong>.</p>
+
+            <h2>How well it reads real invoices</h2>
+            <p>Not well enough to use without a person. In one live test on real invoices it made mistakes, and it did not flag all of them for a person to check. <a href="https://github.com/ChunkyTortoise/docextract/blob/main/docs/evidence/2026-12-29-held-out/README.md" target="_blank" rel="noopener noreferrer">Results and misses</a></p>
+
+            <h2>What it does not do</h2>
+            <ul>
+                <li>It never pays or approves anything.</li>
+                <li>It does not convert units, such as cases into single pieces.</li>
+                <li>The accuracy of the comparison on real PDFs has not been measured.</li>
+            </ul>
+        </div>
+
+        <section id="contact" class="surface p-7 md:p-8 mt-12">
+            <h2 class="card-title mb-3">First step: a test on your own documents</h2>
+            <p class="muted mb-5">Pick five past invoices and their orders. I run the check and show you what it read correctly and what it missed. Reading a PDF sends it to an outside AI provider.</p>
+            <a href="mailto:caymanroden@gmail.com?subject=Invoice%20check" class="btn-primary">Email me about an invoice check</a>
+            <p class="text-sm muted mt-4">The address is caymanroden@gmail.com.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-wrap flex flex-col sm:flex-row justify-between gap-4">
+            <span>&copy; 2026 Cayman Roden</span>
+            <div class="flex flex-wrap gap-5 items-center">
+                <a href="https://github.com/ChunkyTortoise" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/caymanroden" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:caymanroden@gmail.com">caymanroden@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
