@@ -31,6 +31,11 @@ class ClaimLimitsTests(TestCase):
     def test_attack_result_names_the_unscored_hit(self):
         for page in ("index.html", "projects.html"):
             self.check(page, "0 of 240", "did open a memo nobody asked for")
+        self.check(
+            "case-studies/agent-security.html",
+            "240 scored",
+            "did open a memo nobody asked for",
+        )
 
     def test_attack_result_counts_runs_not_attacks(self):
         for page in ("index.html", "projects.html", "case-studies/agent-security.html"):

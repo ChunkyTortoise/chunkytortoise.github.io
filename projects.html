@@ -62,6 +62,11 @@
         var open = menu.classList.toggle('hidden');
         this.setAttribute('aria-expanded', open ? 'false' : 'true');
     });
+    document.getElementById('mobile-menu').addEventListener('click', function(event) {
+        if (!event.target.closest('a')) return;
+        this.classList.add('hidden');
+        document.getElementById('menu-toggle').setAttribute('aria-expanded', 'false');
+    });
     </script>
 
     <main id="main" class="site-wrap py-14 md:py-20">
