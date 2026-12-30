@@ -76,6 +76,14 @@ class ClaimLimitsTests(TestCase):
             if "real invoices" in text:
                 self.assertNotRegex(text, r"\d")
 
+    def test_owner_page_says_where_a_pdf_goes_when_it_asks_for_one(self):
+        # Wording approved by Cayman, 2026-12-30.
+        self.check(
+            "invoice-check.html",
+            "Pick five past invoices",
+            "Reading a PDF sends it to an outside AI provider.",
+        )
+
     def test_owner_page_does_not_promise_to_flag_every_doubt(self):
         self.assertNotIn(
             "When it is not sure, it says so", (ROOT / "invoice-check.html").read_text()
