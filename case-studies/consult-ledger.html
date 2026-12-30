@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-model review case study | Cayman Roden</title>
+    <meta name="description" content="How I run a cross-model review system with one conductor and blind reviewers, and what a counts-only tally of its private ledger can and cannot show.">
+    <link rel="canonical" href="https://chunkytortoise.github.io/case-studies/consult-ledger.html">
+    <meta property="og:title" content="Cross-model review case study | Cayman Roden">
+    <meta property="og:description" content="How I run a cross-model review system with one conductor and blind reviewers, and what a counts-only tally of its private ledger can and cannot show.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chunkytortoise.github.io/case-studies/consult-ledger.html">
+    <meta property="og:image" content="https://chunkytortoise.github.io/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cayman Roden, AI Engineer: production LLM systems with evals and guardrails.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cross-model review case study | Cayman Roden">
+    <meta name="twitter:description" content="How I run a cross-model review system with one conductor and blind reviewers, and what a counts-only tally of its private ledger can and cannot show.">
+    <meta name="twitter:image" content="https://chunkytortoise.github.io/assets/og-image.png">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../tw.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QNBBCMHX7Q"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-QNBBCMHX7Q');
+    </script>
+</head>
+<body>
+    <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="site-wrap nav-inner">
+            <a href="../index.html" class="wordmark">Cayman Roden</a>
+            <button id="menu-toggle" class="nav-toggle md:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="hidden md:flex items-center gap-6">
+                <a href="../projects.html" class="nav-link">Work</a>
+                <a href="../about.html" class="nav-link">About</a>
+                <a href="../resume/cayman-roden-ai-engineer.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">Resume</a>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden site-wrap mobile-panel space-y-2 text-sm">
+            <a href="../projects.html" class="block py-1 nav-link">Work</a>
+            <a href="../about.html" class="block py-1 nav-link">About</a>
+            <a href="../resume/cayman-roden-ai-engineer.pdf" class="block py-1 nav-link" target="_blank" rel="noopener noreferrer">Resume</a>
+        </div>
+    </nav>
+    <script>
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+        var menu = document.getElementById('mobile-menu');
+        var open = menu.classList.toggle('hidden');
+        this.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    </script>
+
+    <main id="main" class="site-wrap-narrow py-14 md:py-20">
+        <p class="kicker mb-3"><a href="../projects.html" class="hover:underline">Work</a> / Cross-model review</p>
+        <h1 class="section-title mb-5">How I run and measure cross-model review: <span data-ledger="meta.consults">404</span> consults</h1>
+        <p class="lede mb-6">I build with one model in charge and other vendors' models reviewing its plans and diffs. Every review writes rows to a private ledger. This page is generated from counts over that ledger, from <span data-ledger="meta.first_ts">2026-11-22</span> to <span data-ledger="meta.last_ts">2026-12-14</span>, and shows how the system runs and what it cannot tell you.</p>
+        <div class="link-row mb-4"><a href="https://github.com/ChunkyTortoise/chunkytortoise.github.io/tree/main/demos/consult-ledger" class="btn-primary" target="_blank" rel="noopener noreferrer">Code</a><code class="cmd">python demos/consult-ledger/tally.py LEDGER.jsonl -o summary.json</code></div>
+        <div class="cs-prose">
+            <h2>Setup</h2>
+            <ul>
+                <li><strong>One conductor.</strong> A single Claude Code session owns the task. It writes the plan or the diff and decides what to do with review.</li>
+                <li><strong>Blind reviewers.</strong> Reviewers are models from OpenAI, xAI and Google, plus Claude models run outside the conducting session. They get the brief and the files, not the conductor's own answer.</li>
+                <li><strong>Narrow by default.</strong> One reviewer per question, at most two unless I name more. The model that implemented a change never reviews it.</li>
+                <li><strong>An automated gate.</strong> Before a merge, a script sends diffs it marks as risky to one reviewer. If that call fails, the commit goes through unreviewed and the skip is logged. After three skips in a row, the next run blocks the commit.</li>
+            </ul>
+
+            <h2>Method</h2>
+            <ul>
+                <li><strong>Fixed findings format.</strong> Each reviewer returns a verdict and a list of findings, each with a severity and a claim. Calls that return something else are logged as incomplete.</li>
+                <li><strong>Owner grades.</strong> I grade findings as real, false alarm or unclear. I often start from the conducting session's own check of the claim, so the grades are not independent of the conductor.</li>
+                <li><strong>File checks.</strong> Separately, the conducting session checks high-severity claims against the files and records whether the claim held, did not hold, or could not be checked.</li>
+                <li><strong>Counts only.</strong> <code>tally.py</code> reads the ledger and writes <code>summary.json</code>, which holds counts and labels from a fixed list. <code>render.py</code> fills every number on this page from that file.</li>
+            </ul>
+
+            <h2>Operations</h2>
+            <p>Of <span data-ledger="meta.findings">2,344</span> findings, <span data-ledger="meta.graded">513</span> carry an owner grade (<span data-ledger-rate="meta.graded|meta.findings">22%</span>) and <span data-ledger="meta.checked">343</span> were checked against the files (<span data-ledger-rate="meta.checked|meta.findings">15%</span>). A reviewer call is one consult sent to one model; a council consult sends the same question to several.</p>
+            <!-- ledger:table:models:start -->
+<div class="table-scroll"><table class="results-table"><thead><tr><th>Model</th><th>Reviewer calls</th><th>Failed calls</th><th>Usage-limit skips</th><th>Wall s, median</th><th>Wall s, p90</th><th>Findings</th><th>Share graded</th><th>Share checked</th></tr></thead><tbody><tr><td>Sol 6.1<br><code>gpt-6.1-sol</code></td><td>359</td><td>64</td><td>53</td><td>27</td><td>181</td><td>778</td><td>31%</td><td>10%</td></tr><tr><td>Grok 4.7 (high)<br><code>grok-4.7-high</code></td><td>85</td><td>15</td><td>0</td><td>277</td><td>566</td><td>524</td><td>26%</td><td>7%</td></tr><tr><td>Astra 6<br><code>gpt-6-astra</code></td><td>48</td><td>3</td><td>2</td><td>115</td><td>237</td><td>324</td><td>23%</td><td>16%</td></tr><tr><td>Neon 4 (high)<br><code>gemini-4-neon-high</code></td><td>35</td><td>9</td><td>0</td><td>152</td><td>217</td><td>163</td><td>18%</td><td>36%</td></tr><tr><td>Fable 5.2<br><code>claude-fable-5-2</code></td><td>27</td><td>0</td><td>0</td><td>62</td><td>174</td><td>211</td><td>2%</td><td>12%</td></tr><tr><td>Opus 5.5<br><code>claude-opus-5-5</code></td><td>20</td><td>0</td><td>0</td><td>61</td><td>224</td><td>154</td><td>6%</td><td>7%</td></tr><tr><td>Grok 4.7 (medium)<br><code>grok-4.7-medium</code></td><td>19</td><td>0</td><td>0</td><td>278</td><td>376</td><td>82</td><td>6%</td><td>67%</td></tr><tr><td>Hydrogen 4 (high)<br><code>gemini-4-hydrogen-high</code></td><td>11</td><td>3</td><td>0</td><td>124</td><td>232</td><td>32</td><td>3%</td><td>28%</td></tr></tbody></table></div>
+<p class="text-sm muted">Under 10 calls, not tabled: <code>gpt-6.1-sol-high</code> (5 calls, 19 findings), <code>claude-opus</code> (3 calls, 32 findings), <code>claude-fable-5-1</code> (1 calls, 6 findings), <code>gemini-4-carbon-high</code> (1 calls, 4 findings), <code>gpt-6-astra-high</code> (1 calls, 5 findings), <code>gpt-6.2-sol</code> (1 calls, 0 findings), <code>gpt-6.3-astra</code> (1 calls, 5 findings), <code>muse-wonder-1.0</code> (1 calls, 5 findings).</p>
+<!-- ledger:table:models:end -->
+            <p>By task type:</p>
+            <!-- ledger:table:tasks:start -->
+<div class="table-scroll"><table class="results-table"><thead><tr><th>Model</th><th>decision</th><th>plan</th><th>diff</th><th>research</th></tr></thead><tbody><tr><td>Sol 6.1<br><code>gpt-6.1-sol</code></td><td>46 / 331</td><td>29 / 219</td><td>275 / 180</td><td>9 / 48</td></tr><tr><td>Grok 4.7 (high)<br><code>grok-4.7-high</code></td><td>38 / 249</td><td>25 / 179</td><td>12 / 47</td><td>10 / 49</td></tr><tr><td>Astra 6<br><code>gpt-6-astra</code></td><td>16 / 70</td><td>21 / 166</td><td>4 / 25</td><td>7 / 63</td></tr><tr><td>Neon 4 (high)<br><code>gemini-4-neon-high</code></td><td>13 / 60</td><td>15 / 41</td><td>1 / 5</td><td>6 / 57</td></tr><tr><td>Fable 5.2<br><code>claude-fable-5-2</code></td><td>12 / 81</td><td>11 / 80</td><td>0 / 0</td><td>4 / 50</td></tr><tr><td>Opus 5.5<br><code>claude-opus-5-5</code></td><td>11 / 63</td><td>5 / 51</td><td>1 / 7</td><td>3 / 33</td></tr><tr><td>Grok 4.7 (medium)<br><code>grok-4.7-medium</code></td><td>8 / 32</td><td>8 / 39</td><td>0 / 0</td><td>3 / 11</td></tr><tr><td>Hydrogen 4 (high)<br><code>gemini-4-hydrogen-high</code></td><td>7 / 11</td><td>2 / 9</td><td>1 / 11</td><td>1 / 1</td></tr></tbody></table></div>
+<p class="text-sm muted">Each cell is reviewer calls / findings.</p>
+<!-- ledger:table:tasks:end -->
+            <p>The pre-merge gate (one reviewer, risky diffs only):</p>
+            <!-- ledger:table:gate:start -->
+<div class="table-scroll"><table class="results-table"><thead><tr><th>Gate</th><th>Count</th></tr></thead><tbody><tr><td>Times the gate ran</td><td>252</td></tr><tr><td>Runs that ended without a review (skip)</td><td>55</td></tr><tr><td>Of those, skipped on the usage limit</td><td>44</td></tr><tr><td>Share of runs without a review</td><td>22%</td></tr></tbody></table></div>
+<!-- ledger:table:gate:end -->
+            <p>A skipped gate run lets the commit through without review. Of the <span data-ledger="gate.skips">55</span> skipped runs, <span data-ledger="gate.usage_limit_skips">44</span> hit the usage limit. The share without a review counts logged skips only, so it is a floor.</p>
+
+            <h2>Worked catches</h2>
+            <p>Two defects that reviewers found in the plan for this page, each fixed before the first build and pinned by a test you can run.</p>
+            <ul>
+                <li><strong>An allowlist that let private tokens through.</strong> The first plan accepted any lowercase, hyphenated string as a model id. A client slug typed into the model field would have reached the public summary. All three reviewers on the plan raised it, and the conducting session confirmed it against the plan text. Fix: model ids are enumerated once from the seat registry into <code>model_ids.json</code>, and any other value is written as <code>other</code>. Check: <code>test_unlisted_lowercase_token_is_other</code> and <code>test_all_strings_in_output_are_allowlisted</code> in <a href="https://github.com/ChunkyTortoise/chunkytortoise.github.io/blob/main/demos/consult-ledger/test_tally.py" target="_blank" rel="noopener noreferrer">test_tally.py</a>.</li>
+                <li><strong>One seat name, two models.</strong> In the ledger, the Gemini seat name covered calls to two different Gemini models, and a second seat name pointed at one of the same two. Tables keyed by seat would have merged two models and split one. One reviewer raised it. Fix: the tally keys every row by model id and reads the seat name only to fold one legacy alias. Check: <code>test_neon_and_hydrogen_fold_by_model_id</code> in the same file.</li>
+            </ul>
+
+            <h2>Methodology &amp; limits</h2>
+            <details open>
+                <summary>What the numbers cover</summary>
+                <ul>
+                    <li>One grader, the owner, who often starts from the conductor's checks. Grades are not independent review.</li>
+                    <li>Only <span data-ledger-rate="meta.graded|meta.findings">22%</span> of findings are graded, and I chose which to grade, so graded rows are not a random sample. For that reason the page reports no accuracy or false-alarm rate per model and ranks no model.</li>
+                    <li>Model ids are dated snapshots. A seat can change model inside the window (the Grok seat moved to a lower tier when the subscription refused the higher one), so each id gets its own row. Models with fewer than ten calls are listed under the table, not in it.</li>
+                    <li>Wall time per call is the longest wall time recorded on that call's rows.</li>
+                    <li>Share checked divides findings checked against the files by all findings, but only high-severity claims are sent for a file check, so it is not a check rate for high-severity claims. Claims that could not be checked are left out of the numerator.</li>
+                    <li>No cost figures. The ledger records which subscription paid, not a price per call.</li>
+                    <li>Dates are UTC. The summary is a snapshot taken on the build date; the ledger keeps growing.</li>
+                    <li>The ledger itself stays private: its free-text fields name files, clients and people. A local leak check fails the build if any consult or row id, file location or file name, omitted path, run of eight words from those fields, or whole field of three to seven words appears on this page, in the README or in <code>summary.json</code>. It matches words exactly, so a paraphrase would pass it.</li>
+                </ul>
+            </details>
+        </div>
+    </main>
+
+        <section>
+            <div class="site-wrap py-16 md:py-20">
+                <div class="surface-accent p-7 md:p-10 grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6">
+                        <p class="kicker mb-3">Contact</p>
+                        <h2 class="section-title mb-3">Open to full-time AI Engineer roles</h2>
+                        <p class="muted">US remote. Applied AI, AI backend and LLM platform teams.</p>
+                    </div>
+                    <div class="lg:col-span-6 flex flex-wrap gap-3 lg:justify-end">
+                        <a href="mailto:caymanroden@gmail.com" class="btn-primary">Email me</a>
+                        <a href="https://linkedin.com/in/caymanroden" class="btn-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://github.com/ChunkyTortoise" class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="../resume/cayman-roden-ai-engineer.pdf" class="btn-secondary" target="_blank" rel="noopener noreferrer">Resume</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <footer class="site-footer">
+        <div class="site-wrap flex flex-col sm:flex-row justify-between gap-4">
+            <span>&copy; 2026 Cayman Roden</span>
+            <div class="flex flex-wrap gap-5 items-center">
+                <a href="https://github.com/ChunkyTortoise" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/caymanroden" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:caymanroden@gmail.com">Email</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

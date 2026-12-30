@@ -1,0 +1,41 @@
+{
+  "seats": {
+    "sol": "gpt-6.1-sol",
+    "astra": "gpt-6-astra",
+    "grok": "grok-4.7-medium",
+    "gemini": "gemini-4-neon-high",
+    "muse": "muse-wonder-1.0",
+    "fable": "claude-fable-5-2",
+    "opus": "claude-opus-5-5"
+  },
+  "ids": {
+    "gpt-6.1-sol": "Sol 6.1",
+    "gpt-6-astra": "Astra 6",
+    "grok-4.7-medium": "Grok 4.7 (medium)",
+    "gemini-4-neon-high": "Neon 4 (high)",
+    "muse-wonder-1.0": "Muse Wonder 1.0",
+    "claude-fable-5-2": "Fable 5.2",
+    "claude-opus-5-5": "Opus 5.5",
+    "gpt-6-luna": "Luna 6",
+    "gpt-6.3-astra": "Astra 6.3",
+    "gpt-5.6-terra": "Terra 5.6",
+    "gpt-5.6-luna": "Luna 5.6",
+    "gemini-3.1-pro-high": "Pro 3.1 (high)",
+    "gemini-3.8-flash-high": "Flash 3.8 (high)",
+    "gpt-5.5": "5.5",
+    "gpt-5.5-thinking": "Thinking 5.5",
+    "gpt-5.5-pro": "Pro 5.5",
+    "gpt-5.6-sol": "Sol 5.6",
+    "gemini-4-hydrogen-high": "Hydrogen 4 (high)",
+    "gemini-4-carbon-medium": "Carbon 4 (medium)",
+    "gemini-4-carbon-high": "Carbon 4 (high)",
+    "gemini-4-neon-xhigh": "Neon 4 (xhigh)",
+    "gpt-6.2-sol": "Sol 6.2",
+    "gpt-6.2-astra": "Astra 6.2",
+    "grok-4.7-high": "Grok 4.7 (high)",
+    "gpt-6.1-sol-high": "Sol 6.1 (high)",
+    "gpt-6-astra-high": "Astra 6 (high)",
+    "claude-fable-5-1": "Fable 5.1",
+    "claude-opus": "Opus"
+  }
+}
