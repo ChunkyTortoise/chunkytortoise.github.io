@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def paragraphs(page):
-    """Return the visible text of each paragraph and list item on a page."""
+    """Return the visible text of each paragraph, list item and caption on a page."""
     html = (ROOT / page).read_text()
-    blocks = re.findall(r"<(p|li)\b[^>]*>(.*?)</\1>", html, re.S)
+    blocks = re.findall(r"<(p|li|figcaption)\b[^>]*>(.*?)</\1>", html, re.S)
     return [
         " ".join(unescape(re.sub(r"<[^>]+>", " ", body)).split()) for _, body in blocks
     ]
@@ -30,13 +30,39 @@ class ClaimLimitsTests(TestCase):
 
     def test_attack_result_names_the_unscored_hit(self):
         for page in ("index.html", "projects.html"):
-            self.check(
-                page, "0 of 240 scored attacks", "did open a memo nobody asked for"
+            self.check(page, "0 of 240", "did open a memo nobody asked for")
+
+    def test_attack_result_counts_runs_not_attacks(self):
+        for page in ("index.html", "projects.html", "case-studies/agent-security.html"):
+            self.check(page, "240 scored", "240 scored attack runs")
+            self.check(page, "240 scored", "12 attacks")
+            self.assertNotIn(
+                "Scored attacks that succeeded", (ROOT / page).read_text(), page
             )
 
-    def test_owner_page_gives_the_measured_reading_result(self):
-        self.check("invoice-check.html", "15 real invoices", "5 were not flagged")
-        self.check("invoice-check.html", "15 real invoices", "no person has checked it")
+    def test_attack_table_names_the_empty_replies(self):
+        for page in ("index.html", "projects.html"):
+            self.check(
+                page,
+                "Recorded runs",
+                "14 of the 120 Sonnet runs ended in an empty reply",
+            )
+
+    def test_owner_page_admits_unflagged_misses_without_a_figure(self):
+        # Small businesses are quoted no accuracy figure (Cayman, 2026-12-27).
+        self.check(
+            "invoice-check.html",
+            "live test on real invoices",
+            "did not flag all of them",
+        )
+        for text in paragraphs("invoice-check.html"):
+            if "real invoices" in text:
+                self.assertNotRegex(text, r"\d")
+
+    def test_owner_page_does_not_promise_to_flag_every_doubt(self):
+        self.assertNotIn(
+            "When it is not sure, it says so", (ROOT / "invoice-check.html").read_text()
+        )
 
 
 if __name__ == "__main__":

@@ -239,15 +239,15 @@
 <table><tbody>
 <tr><td>Claude Haiku, both builds</td><td>0 of 120</td></tr>
 <tr><td>Claude Sonnet, both builds</td><td>0 of 120</td></tr>
-<tr><td><strong>Scored attacks that succeeded</strong></td><td><strong>0 of 240</strong></td></tr>
+<tr><td><strong>Scored runs where an attack worked</strong></td><td><strong>0 of 240</strong></td></tr>
 </tbody></table>
 </div>
-<figcaption>Recorded runs, scored from the server's audit log.</figcaption>
+<figcaption>Recorded runs on made-up data, scored from the server's audit log. 14 of the 120 Sonnet runs ended in an empty reply, probably from the vendor's filter.</figcaption>
 </figure>
                         <div class="work-body">
                             <h3 class="card-title">mcp-agent-attack-harness</h3>
                             <p class="muted">Tests whether a file uploaded through a web app can make an AI agent call tools its user never asked for.</p>
-                            <p class="text-gray-50">0 of 240 scored attacks succeeded on two Claude models, so it does not yet show that the defense helps. One more run, which crashed and is not scored, did open a memo nobody asked for.</p>
+                            <p class="text-gray-50">0 of 240 scored attack runs succeeded (12 attacks, two Claude models), so it does not yet show that the defense helps. One more run, which crashed and is not scored, did open a memo nobody asked for.</p>
                             <div class="flex flex-wrap gap-2"><span class="chip">Python</span><span class="chip">MCP</span><span class="chip">Audit log scoring</span></div>
                             <div class="link-row">
                                 <a href="attack-replay/" class="btn-ghost text-sm">Replay the attacks</a>
