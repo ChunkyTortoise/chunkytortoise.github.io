@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acuity Real Estate case study | Cayman Roden</title>
-    <meta name="description" content="Paid client project for Acuity Real Estate: SMS lead qualification inside GoHighLevel with Spanish detection and bilingual human handoff, built with FastAPI and Redis.">
+    <meta name="description" content="Paid client project for Acuity Real Estate: SMS lead qualification inside GoHighLevel with Spanish detection and bilingual human handoff, built with FastAPI, Redis and Claude.">
     <link rel="canonical" href="https://chunkytortoise.github.io/case-studies/acuity.html">
     <meta property="og:title" content="Acuity Real Estate case study | Cayman Roden">
-    <meta property="og:description" content="Paid client project for Acuity Real Estate: SMS lead qualification inside GoHighLevel with Spanish detection and bilingual human handoff, built with FastAPI and Redis.">
+    <meta property="og:description" content="Paid client project for Acuity Real Estate: SMS lead qualification inside GoHighLevel with Spanish detection and bilingual human handoff, built with FastAPI, Redis and Claude.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chunkytortoise.github.io/case-studies/acuity.html">
     <meta property="og:image" content="https://chunkytortoise.github.io/assets/og-image.png">
@@ -16,7 +16,7 @@
     <meta property="og:image:alt" content="Cayman Roden, AI Engineer. I build LLM applications in Python, and the tests that catch them when they get worse.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Acuity Real Estate case study | Cayman Roden">
-    <meta name="twitter:description" content="Paid client project for Acuity Real Estate: SMS lead qualification inside GoHighLevel with Spanish detection and bilingual human handoff, built with FastAPI and Redis.">
+    <meta name="twitter:description" content="Paid client project for Acuity Real Estate: SMS lead qualification inside GoHighLevel with Spanish detection and bilingual human handoff, built with FastAPI, Redis and Claude.">
     <meta name="twitter:image" content="https://chunkytortoise.github.io/assets/og-image.png">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="stylesheet" href="../tw.css">
@@ -72,7 +72,7 @@
     <main id="main" class="site-wrap-narrow py-14 md:py-20">
         <p class="crumb mb-3"><a href="../projects.html" class="hover:underline">Work</a> / Acuity Real Estate</p>
         <h1 class="section-title mb-5">Acuity Real Estate: SMS lead qualification with a bilingual human handoff, inside the client's CRM</h1>
-        <p class="lede mb-6">A paid client project, January to March 2026: SMS lead intake, CRM updates, Spanish detection and a bilingual human handoff.</p>
+        <p class="lede mb-6">A paid client project, January to March 2026: SMS lead intake, replies written by Claude, CRM updates, Spanish detection and a bilingual human handoff.</p>
         <div class="link-row mb-4"><a href="mailto:caymanroden@gmail.com?subject=Acuity%20walkthrough" class="btn-primary">Request a walkthrough</a></div>
         <div class="cs-prose">
             <h2>Problem</h2>
@@ -93,7 +93,7 @@
                     <source media="(max-width: 640px)" srcset="../assets/projects/acuity-flow-narrow.svg" width="360" height="560">
                     <img src="../assets/projects/acuity-flow.svg" alt="Inbound SMS lead to GoHighLevel, a FastAPI service with Redis applying broker rules, CRM update, and a human handoff path, bilingual for Spanish messages." width="960" height="370" loading="lazy">
                 </picture>
-                <figcaption>Delivery-scope view of lead intake and handoff. FastAPI and Redis, with GoHighLevel as the system of record.</figcaption>
+                <figcaption>Delivery-scope view of lead intake and handoff. FastAPI and Redis, with GoHighLevel as the system of record. Claude is called from the FastAPI service.</figcaption>
             </figure>
 
             <h2>What was delivered</h2>
@@ -103,6 +103,7 @@
                 <tbody>
                     <tr><td>One SMS service in the CRM</td><td>A FastAPI service that receives messages from GoHighLevel, sends each contact to the lead, seller or buyer flow, and writes tags and fields back</td><td>Client code, signoff record</td></tr>
                     <tr><td>Qualification</td><td>Four questions for sellers (condition, price, reason for selling, offer) and four for buyers. Each lead is marked hot, warm or cold</td><td>Client code</td></tr>
+                    <tr><td>Where Claude is used</td><td>In the seller and buyer flows, Claude writes most replies, following a fixed question order, and reads some seller answers the pattern rules miss. Code, not Claude, sets hot, warm or cold in those two flows. If the call for a reply fails, a fixed message goes out instead</td><td>Client code</td></tr>
                     <tr><td>Spanish handoff</td><td>Detects Spanish, replies in both languages, and tags the contact for a bilingual person with the reason recorded. Passed a check on the deployed service on March 7, 2026</td><td>Client code, signoff record</td></tr>
                     <tr><td>Repeat messages</td><td>Redis skips a message it has just seen and handles one message per contact at a time</td><td>Client code, signoff record</td></tr>
                     <tr><td>CRM workflow review</td><td>Listed the 226 workflows already in the CRM. The client deleted three that conflicted before signoff</td><td>Workflow export, signoff record</td></tr>
@@ -129,6 +130,7 @@
                     <li>The response-time target for handoffs was documented as a target, not a measured result.</li>
                     <li>A written scope note (not linked here) describes the intake slice, exclusions, acceptance criteria and the instruction to pause expansion if CRM writes or Spanish handoffs failed.</li>
                     <li>The recorded checks used test contacts. The records do not show how many real leads the service handled, so this page makes no claim about volume or business results.</li>
+                    <li>The description of Claude's role comes from reading the delivered code. The records do not measure how good its replies were or how often the fixed messages were used.</li>
                     <li>The workflow and test counts come from the delivery records. They were not reproduced for this page.</li>
                     <li>The scope note is narrative scope evidence, not a current runtime test. The client repository is private; implementation details and regression provenance are available only within an approved walkthrough scope.</li>
                 </ul>
