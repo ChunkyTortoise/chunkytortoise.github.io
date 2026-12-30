@@ -67,13 +67,13 @@
             </button>
             <div class="hidden md:flex items-center gap-6">
                 <a href="projects.html" class="nav-link">Work</a>
-                <a href="about.html" class="nav-link">About</a>
+                <a href="about.html" class="nav-link is-active" aria-current="page">About</a>
                 <a href="resume/cayman-roden-ai-engineer.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden site-wrap mobile-panel space-y-2 text-sm">
             <a href="projects.html" class="block py-1 nav-link">Work</a>
-            <a href="about.html" class="block py-1 nav-link">About</a>
+            <a href="about.html" class="block py-1 nav-link is-active" aria-current="page">About</a>
             <a href="resume/cayman-roden-ai-engineer.pdf" class="block py-1 nav-link" target="_blank" rel="noopener noreferrer">Resume</a>
         </div>
     </nav>
@@ -123,7 +123,7 @@
                 </div>
                 <div>
                     <h3 class="font-semibold mb-2">Evaluation and safety</h3>
-                    <p class="muted">pytest, offline fixture replays, RAGAS, LLM-as-judge, Promptfoo, adversarial and prompt-injection sets, pre-registered experiments</p>
+                    <p class="muted">pytest, offline fixture replays, <a href="https://github.com/ChunkyTortoise/docextract/blob/main/scripts/eval_ragas.py" class="underline" target="_blank" rel="noopener noreferrer">RAGAS</a>, LLM-as-judge, <a href="https://github.com/ChunkyTortoise/docextract/blob/main/promptfooconfig.yaml" class="underline" target="_blank" rel="noopener noreferrer">Promptfoo</a>, adversarial and prompt-injection sets, pre-registered experiments</p>
                 </div>
                 <div>
                     <h3 class="font-semibold mb-2">Backend and data</h3>
@@ -131,9 +131,10 @@
                 </div>
                 <div>
                     <h3 class="font-semibold mb-2">Delivery and operations</h3>
-                    <p class="muted">GitHub Actions CI, OpenTelemetry, structured logging, Terraform and Kubernetes manifests, runbooks and handoff docs</p>
+                    <p class="muted">GitHub Actions CI, OpenTelemetry, structured logging, <a href="https://github.com/ChunkyTortoise/docextract/tree/main/deploy/aws-ecs" class="underline" target="_blank" rel="noopener noreferrer">Terraform</a> and <a href="https://github.com/ChunkyTortoise/docextract/tree/main/deploy/k8s" class="underline" target="_blank" rel="noopener noreferrer">Kubernetes</a> manifests, runbooks and handoff docs</p>
                 </div>
             </div>
+            <p class="text-sm muted mt-8">Links open the code in DocExtract. Its RAGAS and Promptfoo evals run only with a paid API key, and its AWS ECS deployment has not been run.</p>
         </section>
     </main>
 
