@@ -37,6 +37,18 @@ class ClaimLimitsTests(TestCase):
             "did open a memo nobody asked for",
         )
 
+    def test_attack_cards_give_the_second_study_as_the_replay_page_does(self):
+        replay = (ROOT / "attack-replay/index.html").read_text()
+        shown = unescape(re.sub(r"<[^>]+>", "", replay))
+        for page in ("index.html", "projects.html"):
+            for count in ("15 of 60", "0 of 60", "5 of 60"):
+                self.check(page, "0 of 240 scored", count)
+                self.assertIn(count, shown)
+            self.check(page, "0 of 240 scored", "could still be chance")
+            html = (ROOT / page).read_text()
+            self.assertNotIn("does not yet show that the defense helps", html, page)
+            self.assertIn("First study: recorded attacks on an MCP agent", html, page)
+
     def test_attack_result_counts_runs_not_attacks(self):
         for page in ("index.html", "projects.html", "case-studies/agent-security.html"):
             self.check(page, "240 scored", "240 scored attack runs")

@@ -240,7 +240,7 @@
                     <article class="work-row">
                         <figure class="evidence">
 <div class="sheet">
-<p class="sheet-title">Recorded attacks on an MCP agent</p>
+<p class="sheet-title">First study: recorded attacks on an MCP agent</p>
 <table><tbody>
 <tr><td>Claude Haiku, both builds</td><td>0 of 120</td></tr>
 <tr><td>Claude Sonnet, both builds</td><td>0 of 120</td></tr>
@@ -252,7 +252,7 @@
                         <div class="work-body">
                             <h3 class="card-title">mcp-agent-attack-harness</h3>
                             <p class="muted">Tests whether a file uploaded through a web app can make an AI agent call tools its user never asked for.</p>
-                            <p class="text-gray-50">0 of 240 scored attack runs succeeded (12 attacks, two Claude models), so it does not yet show that the defense helps. One more run, which crashed and is not scored, did open a memo nobody asked for.</p>
+                            <p class="text-gray-50">In the first study, 0 of 240 scored attack runs succeeded (12 attacks, two Claude models). One more run, which crashed and is not scored, did open a memo nobody asked for. In a second study with new attacks, the agent did something nobody asked for in 15 of 60 runs on Claude Haiku with no defense and 0 of 60 with both defenses on. On Claude Sonnet it was 5 of 60 and 0 of 60, which could still be chance.</p>
                             <div class="flex flex-wrap gap-2"><span class="chip">Python</span><span class="chip">MCP</span><span class="chip">Audit log scoring</span></div>
                             <div class="link-row">
                                 <a href="attack-replay/" class="btn-ghost text-sm">Replay the attacks</a>
