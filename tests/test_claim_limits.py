@@ -31,6 +31,13 @@ class ClaimLimitsTests(TestCase):
             self.check(page, "13 of 30", "within chance")
         self.check("case-studies/docextract.html", "13 of 30", "chance")
 
+    def test_case_study_says_which_live_test_a_figure_is_from(self):
+        page = "case-studies/docextract.html"
+        for text in paragraphs(page):
+            self.assertNotRegex(text, r"(?i)\bthe live test\b")
+        self.check(page, "15 of the 20 wrong", "16 of the 17 wrong")
+        self.check(page, "fixed one field, broke one", "fixed three fields")
+
     def test_attack_result_names_the_unscored_hit(self):
         for page in ("index.html", "projects.html"):
             self.check(page, "0 of 240", "did open a memo nobody asked for")
