@@ -26,7 +26,10 @@ class ClaimLimitsTests(TestCase):
 
     def test_accuracy_figures_say_the_key_is_unchecked(self):
         for page in ("index.html", "projects.html"):
-            self.check(page, "64 of 75", "no person has checked it")
+            self.check(page, "13 of 30", "no person has checked them")
+            self.check(page, "13 of 30", "10 of 30")
+            self.check(page, "13 of 30", "within chance")
+        self.check("case-studies/docextract.html", "13 of 30", "chance")
 
     def test_attack_result_names_the_unscored_hit(self):
         for page in ("index.html", "projects.html"):
